@@ -11,7 +11,6 @@ Práctica de Interfaces / Herramientas de IA. Explica qué es Nemotron 3 Ultra y
 | Qué | Dónde |
 |---|---|
 | Documento en PDF | [Entrega_Nemotron3Ultra_FabioRieker.pdf](Entrega_Nemotron3Ultra_FabioRieker.pdf) |
-| Documento en la web | <https://nemotron3-ultra-opencode.vercel.app> |
 | Demo de terminal | [`demo/mission-control.mjs`](demo/mission-control.mjs) |
 | Demo web | <https://nemotron3-ultra-opencode.vercel.app/demo/index.html> |
 
