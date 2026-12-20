@@ -1,257 +1,163 @@
-# NVIDIA Nemotron 3 Ultra en OpenCode: qué es y demo práctica
-
-**Asignatura:** Interfaces / Herramientas de IA (NVIDIA)  
-**Alumno:** Fabio Rieker  
-**Fecha:** 20 de diciembre de 2026  
-
+---
+title: "NVIDIA Nemotron 3 Ultra en OpenCode: qué es y demo práctica"
+lang: es
 ---
 
-## 2. ¿Qué es? (claro y riguroso)
+## 1. Qué es
 
-### 2.1 ¿Qué es NVIDIA y cuál es su papel en la IA?
-NVIDIA es una empresa tecnológica conocida por sus GPU (unidades de procesamiento gráfico) y por su plataforma de computación acelerada. En inteligencia artificial, su papel es clave porque:
+### 1.1 NVIDIA y su papel en la IA
 
-- **Hardware:** diseña GPU y sistemas que aceleran el entrenamiento y la ejecución (inferencia) de modelos de IA.
-- **Software/plataforma:** ofrece herramientas, librerías y frameworks (por ejemplo, el ecosistema CUDA y librerías de IA) que facilitan desarrollar y desplegar modelos.
-- **Modelos y ecosistema:** publica modelos y recursos que permiten a desarrolladores integrar IA en aplicaciones reales.
+NVIDIA diseña las GPU con las que se entrena y se ejecuta buena parte de los modelos de inteligencia artificial actuales. Además del hardware, ofrece software como CUDA y publica sus propios modelos. La familia Nemotron es su línea de modelos abiertos.
 
-En resumen: NVIDIA aporta tanto la infraestructura (cómputo) como parte del software y los modelos que hacen viable usar IA a escala.
+### 1.2 Nemotron 3 Ultra
 
-### 2.2 ¿Qué es Nemotron 3 Ultra?
-**NVIDIA Nemotron 3 Ultra** es un modelo de lenguaje grande (LLM) de NVIDIA. Está orientado a tareas de alto valor donde se necesita comprender instrucciones complejas y generar respuestas útiles, especialmente en contextos técnicos.
+Nemotron 3 Ultra es un modelo de lenguaje grande (LLM) que NVIDIA publicó el 4 de junio de 2026. Está pensado para razonamiento complejo, agentes que encadenan muchos pasos, uso de herramientas y análisis de textos muy largos.
 
-**¿Para qué sirve?**
-- Asistir en programación (generar, explicar y refactorizar código).
-- Resolver tareas de razonamiento y análisis paso a paso.
-- Ayudar en flujos de trabajo técnicos (documentación, automatización, soporte a desarrollo).
+| Característica | Valor |
+|---|---|
+| Parámetros | 550.000 millones en total, 55.000 millones activos |
+| Arquitectura | LatentMoE: combina capas Mamba-2, mezcla de expertos (MoE) y atención |
+| Contexto | Hasta 1 millón de tokens |
+| Idiomas | 10, entre ellos el español |
+| Hardware mínimo | 8 GPU H200, 16 GPU H100 u 8 GPU GB200, B200, GB300 o B300 |
+| Licencia | OpenMDW 1.1 |
 
-**Puntos fuertes (a nivel cualitativo):**
-- **Razonamiento:** capacidad para descomponer problemas y proponer soluciones estructuradas.
-- **Programación:** generación de código y soporte a tareas de desarrollo.
-- **Contexto:** diseñado para trabajar con instrucciones y material de entrada de cierta extensión. [VERIFICAR: tamaño exacto de la ventana de contexto].
-- **Eficiencia:** orientado a ofrecer buen rendimiento dentro del ecosistema de NVIDIA. [VERIFICAR: cifras exactas de rendimiento/latencia].
+Table: Ficha de Nemotron 3 Ultra. Fuente: NVIDIA (2026).
 
-**Casos de uso:**
-- Prototipado rápido de interfaces y aplicaciones.
-- Asistentes de programación integrados en herramientas de desarrollo.
-- Generación de documentación técnica y guías paso a paso.
-- Soporte a equipos técnicos en depuración y diseño de soluciones.
+Dos datos explican cómo funciona:
 
-### 2.3 ¿Qué es OpenCode?
-**OpenCode** es una herramienta/entorno de trabajo (agente/CLI) para desarrollo asistido por IA. Permite interactuar con modelos de lenguaje desde un flujo de trabajo centrado en código.
+- **Mezcla de expertos.** El modelo tiene 550.000 millones de parámetros, pero solo usa unos 55.000 millones para cada token. Así conserva la capacidad de un modelo muy grande con un coste de cálculo menor.
+- **Capas Mamba-2.** Procesan secuencias largas con menos coste que la atención clásica, lo que ayuda a manejar contextos de hasta un millón de tokens.
 
-**¿Para qué se usa?**
-- Generar y modificar código mediante prompts.
-- Trabajar sobre un proyecto real (archivos, carpetas, comandos).
-- Iterar rápido: pedir cambios, revisar resultados y volver a instruir al modelo.
+El hardware mínimo también deja claro que no se puede ejecutar en un ordenador personal. El portátil de esta práctica tiene una RTX 3050 con 4 GB de memoria, así que la única opción es usar el modelo a través de un servicio en la nube.
 
-**¿Cómo se conecta a modelos?**
-- OpenCode se configura con un proveedor/modelo disponible.
-- El usuario selecciona el modelo (en este caso, **NVIDIA Nemotron 3 Ultra**) y envía instrucciones.
-- OpenCode gestiona el contexto de la conversación y aplica las acciones solicitadas (crear/editar archivos, ejecutar comandos, etc.) según las capacidades de la herramienta.
+### 1.3 OpenCode
 
-### 2.4 ¿Cómo encajan juntos?
-El flujo de trabajo es el siguiente:
+OpenCode es un agente de programación que se usa desde la terminal. Recibe una petición en lenguaje natural, la envía al modelo elegido y puede leer archivos, modificarlos y ejecutar comandos en el proyecto.
 
-1. **Usuario** → define el objetivo y escribe un prompt (qué quiere construir).
-2. **OpenCode** → recibe el prompt, lo envía al modelo seleccionado y orquesta las acciones sobre el proyecto.
-3. **Nemotron 3 Ultra** → interpreta la instrucción, razona la solución y genera el contenido (código, estructura, texto).
-4. **Resultado** → se crean archivos funcionales (documentación, HTML/CSS/JS) que el usuario puede ejecutar y presentar.
+No incluye un modelo propio: se conecta a distintos proveedores, y cada modelo se identifica como `proveedor/modelo`. Por eso se puede cambiar de modelo sin cambiar la forma de trabajar.
 
-**¿Por qué esta combinación es útil?**
-- Une un **modelo potente** (Nemotron 3 Ultra) con una **herramienta operativa** (OpenCode) que trabaja directamente sobre archivos reales.
-- Reduce el tiempo de prototipado: de una idea a una demo funcional en minutos.
-- Facilita un flujo reproducible: prompt → generación → revisión → entrega.
+### 1.4 Cómo encajan
 
----
+1. **El usuario** escribe qué necesita.
+2. **OpenCode** envía la petición y el contexto del proyecto al modelo.
+3. **El modelo Nemotron** razona y responde, o pide usar una herramienta.
+4. **OpenCode** ejecuta esa acción y muestra el resultado: texto, código o archivos.
 
-## 3. ¿Cómo hemos hecho la demo? (paso a paso reproducible)
+## 2. Cómo se hizo la demo
 
-### 3.1 Requisitos previos
-- Sistema operativo: Linux (probado en entorno Linux; también funciona en macOS/Windows con ajustes menores).
-- OpenCode instalado y funcionando (`opencode` disponible en el sistema).
-- Acceso a un proveedor/modelo configurado en OpenCode que permita usar **NVIDIA Nemotron 3 Ultra**. [VERIFICAR: nombre exacto del proveedor/ID de modelo según la configuración local].
-- Navegador web moderno (Chrome/Firefox/Edge) para abrir la demo.
-- (Opcional, para PDF) `google-chrome`/`chromium` con modo headless, `wkhtmltopdf` o `pandoc`.
+### 2.1 Qué modelo se usó en cada parte
 
-### 3.2 Configuración de Nemotron 3 Ultra en OpenCode
-Ejemplo de configuración/selección (los identificadores pueden variar según la instalación):
+| Parte | Modelo | Resultado |
+|---|---|---|
+| Intento con Nemotron 3 Ultra | `ollama/nemotron-3-ultra:cloud` | Error 402: el servicio exige créditos de pago |
+| Respuestas de la demo de terminal | `opencode/nemotron-3.5-lightning-free` | Funciona |
+| Creación de `prueba_ia.md` | `opencode/nemotron-3.5-lightning-free` | Archivo creado |
+| Código de las demos y primera versión del documento | `opencode/big-pickle` | Generado en OpenCode y revisado después |
+
+Table: Modelos usados en la práctica.
+
+**Nemotron 3 Ultra está configurado y OpenCode lo detecta, pero no llegó a generar respuestas** porque la cuenta no tiene créditos. La demo funciona con Nemotron 3.5 Lightning, otro modelo de la misma familia con acceso gratuito. Con créditos, basta con cambiar de modelo en el menú.
+
+### 2.2 Requisitos
+
+- Node.js 18 o superior y npm.
+- OpenCode instalado. Se usó la versión 2.5.1 en Linux.
+- Ollama con la sesión iniciada y créditos, solo para usar Nemotron 3 Ultra.
+
+### 2.3 Pasos
+
+Comprobar la instalación y ver los modelos Nemotron disponibles:
 
 ```bash
-# 1) Comprobar que OpenCode está instalado
 opencode --version
-
-# 2) Ver modelos disponibles (ejemplo; el comando puede variar según versión)
-opencode models
-
-# 3) Iniciar sesión de trabajo seleccionando el modelo
-# Ejemplo genérico (ajustar al ID real del modelo en tu entorno):
-opencode --model nvidia/nemotron-3-ultra
+opencode models | grep -i nemotron
 ```
 
-> Si el modelo se configura por archivo de configuración, se debe indicar el proveedor y el ID del modelo correspondiente a Nemotron 3 Ultra. [VERIFICAR: ruta/nombre exacto del archivo de configuración de OpenCode en la versión usada].
+Hacer una pregunta directa a un modelo:
 
-### 3.3 Preparación del entorno
 ```bash
-# Crear carpeta de trabajo
-mkdir -p Nvidia_practica/demo
-cd Nvidia_practica
+# Modelo gratuito, usado en la demo
+opencode run -m opencode/nemotron-3.5-lightning-free "Hola"
 
-# (Opcional) Inicializar control de versiones
-git init
+# Nemotron 3 Ultra, requiere créditos en Ollama
+opencode run -m ollama/nemotron-3-ultra:cloud "Hola"
 ```
 
-### 3.4 Prompt exacto usado para generar la demo
-El siguiente prompt se usó para generar la demo (contenido literal):
+Descargar y arrancar la demo:
 
-```text
-Crea un único archivo demo/index.html (HTML+CSS+JS vanilla, sin dependencias externas, offline) llamado "NVIDIA Mission Control". Tema oscuro (#0f0f10/#1a1a1a) con acento rojo #D32F2F. Debe incluir: (1) hero con título "NVIDIA Mission Control", subtítulo sobre Nemotron 3 Ultra en OpenCode y badge "Powered by Nemotron 3 Ultra + OpenCode"; (2) fondo animado en <canvas> con red de partículas/nodos conectados en rojo sutil; (3) 4 tarjetas de métricas con contadores animados al cargar (ej. "1 Modelo", "1 Prompt", "< 3 min Demo", "100% Funcional"); (4) panel explicativo con secciones "Qué es", "Cómo se hizo", "Qué demuestra" con contenido real sobre NVIDIA Nemotron 3 Ultra usado a través de OpenCode; (5) botón "Lanzar demo" que dispare un efecto visual boom (pulso/onda/flash rojo) y reinicie contadores; (6) diseño responsive y aspecto profesional. Incluye este prompt como comentario HTML al inicio.
-```
-
-### 3.5 Incidencias realistas encontradas y cómo se resolvieron
-
-**Incidencia 1 — Selección/identificador del modelo en OpenCode**
-- *Síntoma:* al intentar lanzar el flujo, el ID de modelo no coincidía con el esperado en la configuración local.
-- *Causa probable:* el nombre/ID del modelo depende del proveedor y de la configuración de OpenCode.
-- *Solución:* listar los modelos disponibles (`opencode models`) y seleccionar el ID exacto correspondiente a Nemotron 3 Ultra. Se dejó el comando con placeholder/ejemplo en la documentación para evitar un ID incorrecto.
-
-**Incidencia 2 — Ajuste de animación para el efecto "boom" en el canvas**
-- *Síntoma:* el efecto de pulso inicial no se percibía lo suficiente al abrir la página.
-- *Causa probable:* parámetros de distancia/velocidad de partículas demasiado conservadores.
-- *Solución:* se añadió una función de pulso (`__pulseNetwork`) que aumenta temporalmente la distancia de conexión y la velocidad de partículas, y se dispara al cargar y al pulsar el botón "Lanzar demo". También se reinician los contadores para reforzar el efecto visual.
-
----
-
-## 4. ¿Qué hacemos en esta demo? (qué se muestra y por qué impresiona)
-
-### 4.1 Objetivo de la demo
-Mostrar, de forma técnica y real, cómo **NVIDIA Nemotron 3 Ultra** usado a través de **OpenCode** puede integrarse en una herramienta funcional que el usuario maneja en vivo. La demo principal es una **app de terminal INTERACTIVA** (no pasiva): el usuario escribe prompts, el modelo responde en tiempo real y la app ejecuta acciones reales sobre el sistema.
-
-### 4.2 ¿Qué hace la demo? (versión principal — Mission Control interactivo, React + Ink)
-**Archivo:** `demo/mission-control.mjs` · **Stack:** React 18 + Ink 5 (React para CLI) + Node.js ESM + `child_process` + `fs`.
-
-**Acciones reales e interactivas (menú):**
--  **Chat en vivo con Nemotron (REAL):** el usuario escribe una pregunta y se ejecuta `opencode run -m <modelo> "<prompt>"`; la respuesta se muestra en la TUI.
--  **Generar código con IA (REAL):** el usuario pide código y el modelo lo genera en vivo.
--  **Crear archivo con IA (REAL):** el usuario da instrucción y nombre de archivo; la respuesta se **guarda en disco** automáticamente.
--  **Estado real del sistema/GPU:** lee `nvidia-smi`, RAM, disco, versión de OpenCode y modelos Nemotron detectados.
--  **Analizar proyecto real:** escanea y lista los archivos reales del directorio de la práctica.
--  **Generar informe de misión (REAL):** crea `informe_mision.md` en disco con datos reales del entorno.
--  **Cambiar modelo:** permite alternar modelos (Nemotron vía OpenCode y opción `ollama:nemotron-3-ultra:cloud`).
-
-**Por qué impresiona a nivel técnico:** UI declarativa con componentes React en terminal, estado con hooks (`useState/useEffect/useRef`), input de teclado en tiempo real (`useInput`), spawn de procesos reales, lectura/escritura de archivos y métricas del sistema.
-
-**Versión web (entregable):** `demo/index.html` (HTML/CSS/JS vanilla, offline, un solo archivo) con canvas de partículas y botón "Lanzar demo".
-
-### 4.2.1 ¿La web desplegada habla con la IA?
-
-**No.** La versión web (`demo/index.html`, publicada en Vercel) es una demo **visual y offline**: no realiza llamadas al modelo. Funciona con el PC apagado porque es contenido estático servido por Vercel. La parte que **sí habla con Nemotron de verdad** es la **demo TUI** (`demo/mission-control.mjs`): ejecuta `opencode run -m <modelo> "<prompt>"` desde la terminal y muestra la respuesta real del modelo. Por eso la TUI necesita el ordenador encendido y con OpenCode configurado, mientras que la web solo necesita internet para verse.
-
-### 4.3 ¿Qué demuestra del modelo?
-- **Uso real (no simulado):** la app invoca al modelo y muestra su salida real.
-- **Interacción bidireccional:** el usuario decide qué pedir y obtiene resultados útiles (texto, código, archivos).
-- **Integración herramienta+modelo:** OpenCode actúa como puente operativo entre prompt y acciones sobre el proyecto.
-- **Utilidad práctica:** sirve como consola de trabajo para consultar, generar y documentar.
-
-### 4.4 Guion de presentación (2-3 minutos)
-
-**Minuto 0:00 – 0:30 (Contexto)**
-- "Esta práctica muestra NVIDIA Nemotron 3 Ultra usado a través de OpenCode. No es una demo pasiva: es una app interactiva que ejecuta el modelo de verdad."
-- Mostrar el flujo: usuario → OpenCode → Nemotron 3 Ultra → resultado.
-
-**Minuto 0:30 – 1:45 (Demo en vivo — interacción real)**
-- Ejecutar `node demo/mission-control.mjs` (o `npm start` en `demo/`).
-- Opción 3 del menú: mostrar **estado real de GPU/sistema**; opción 4: **archivos reales**.
-- Opción 1: escribir un prompt (ej. "Explica en 2 líneas qué es Nemotron 3 Ultra") y mostrar la **respuesta real** del modelo.
-- Opción 5: generar `informe_mision.md` y abrirlo para probar que se guardó en disco.
-
-**Minuto 1:45 – 2:30 (Cierre)**
-- Conclusión: Nemotron + OpenCode permiten construir herramientas interactivas útiles, no solo maquetas.
-- Limitaciones: Ultra cloud requiere login/créditos (402 sin saldo en la prueba); las specs exactas del modelo se marcan [VERIFICAR].
-
----
-
-## 5. Resultado y conclusiones
-
-### 5.1 Qué se consiguió
-- Un documento de entrega completo (Markdown + HTML imprimible + PDF).
-- Una demo funcional "NVIDIA Mission Control" en un único archivo `demo/index.html`.
-- Un flujo reproducible documentado (requisitos, configuración, prompt, incidencias y soluciones).
-
-### 5.2 Ventajas observadas de Nemotron 3 Ultra + OpenCode
-- **Velocidad de prototipado:** de la instrucción al resultado en poco tiempo.
-- **Flujo integrado:** el modelo trabaja dentro de un entorno orientado a archivos y proyectos.
-- **Resultado utilizable:** la salida no es solo texto, sino código ejecutable.
-- **Buena alineación con requisitos:** se respetaron restricciones (un solo archivo, offline, color rojo, contenido explicativo).
-
-### 5.3 Limitaciones encontradas (honestas)
-- **Verificabilidad de specs:** sin acceso a una ficha técnica confirmada en el momento, no se deben afirmar parámetros/benchmarks exactos (se marcó [VERIFICAR]).
-- **Dependencia del prompt:** la calidad del resultado depende de lo claro y específico que sea el prompt.
-- **Revisión humana necesaria:** siempre conviene probar, ajustar detalles visuales y validar el contenido.
-- **Variabilidad del entorno:** el ID/configuración del modelo en OpenCode puede variar según instalación.
-
-### 5.4 Posibles mejoras
-- Añadir capturas reales de la ejecución en OpenCode y de la demo.
-- Conectar la demo a datos reales (por ejemplo, métricas de ejecución) si el entorno lo permite.
-- Incluir una versión con tests/checks automáticos básicos (lint/validación HTML).
-- Ampliar la demo con una segunda vista (ej. "historial de prompts") manteniendo el diseño.
-
----
-
-## 6. Anexo
-
-### 6.1 Prompt usado (texto completo)
-```text
-Crea un único archivo demo/index.html (HTML+CSS+JS vanilla, sin dependencias externas, offline) llamado "NVIDIA Mission Control". Tema oscuro (#0f0f10/#1a1a1a) con acento rojo #D32F2F. Debe incluir: (1) hero con título "NVIDIA Mission Control", subtítulo sobre Nemotron 3 Ultra en OpenCode y badge "Powered by Nemotron 3 Ultra + OpenCode"; (2) fondo animado en <canvas> con red de partículas/nodos conectados en rojo sutil; (3) 4 tarjetas de métricas con contadores animados al cargar (ej. "1 Modelo", "1 Prompt", "< 3 min Demo", "100% Funcional"); (4) panel explicativo con secciones "Qué es", "Cómo se hizo", "Qué demuestra" con contenido real sobre NVIDIA Nemotron 3 Ultra usado a través de OpenCode; (5) botón "Lanzar demo" que dispare un efecto visual boom (pulso/onda/flash rojo) y reinicie contadores; (6) diseño responsive y aspecto profesional. Incluye este prompt como comentario HTML al inicio.
-```
-
-### 6.2 Comandos usados
 ```bash
-# Preparación
-mkdir -p Nvidia_practica/demo
-cd Nvidia_practica
-
-# (Ejemplo) Selección del modelo en OpenCode
-opencode --version
-opencode models
-opencode --model nvidia/nemotron-3-ultra
-
-# Generación de archivos (realizada con OpenCode / asistente IA)
-# - entrega.md
-# - entrega.html
-# - demo/index.html
-# - demo/README.md
-
-# Generación del PDF (método usado: Google Chrome headless)
-google-chrome --headless --disable-gpu --no-sandbox \
- --print-to-pdf="Entrega_Nemotron3Ultra_FabioRieker.pdf" \
- --no-pdf-header-footer \
- "file:///$(pwd)/entrega.html"
-
-# Verificación
-ls -la
-xdg-open demo/index.html
+git clone https://github.com/FabioRieker/nemotron3-ultra-opencode.git
+cd nemotron3-ultra-opencode/demo
+npm install
+npm start
 ```
 
-### 6.3 Capturas (reales: terminal y web)
+### 2.4 Problemas encontrados
 
-Capturas tomadas directamente del entorno real. Las de terminal son la TUI interactiva en ejecución (kitty + Xvfb, tema oscuro con acento rojo); las de web son `demo/index.html` abierto en Chrome headless. No son montajes.
+| Problema | Causa | Solución |
+|---|---|---|
+| Nemotron 3 Ultra devolvía `402 Payment Required` | El modelo en la nube de Ollama necesita créditos | Usar Nemotron 3.5 Lightning y dejar Ultra como opción del menú |
+| `npm start` fallaba con `ERR_INPUT_TYPE_NOT_ALLOWED` | El script usaba `--input-type=module`, que Node.js no admite al ejecutar un archivo | Quitar la opción: la extensión `.mjs` ya indica que es un módulo |
+| La web mostraba valores negativos, como -131 % | La animación mezclaba dos relojes y calculaba un progreso menor que cero | Usar solo el reloj de `requestAnimationFrame` |
+| La cabecera de la terminal aparecía repetida | El contenido era más alto que la ventana y quedaban restos de la pantalla anterior | Reducir la cabecera y limpiar la pantalla al cambiar de opción |
 
-**Terminal - Captura 1 - Menú principal de Mission Control**
-![Terminal - Menú principal de Mission Control](capturas/01_menu_principal_terminal.png)
+Table: Problemas y soluciones.
 
-**Terminal - Captura 2 - Estado real del sistema y modelos (opción 3)**
-![Terminal - Estado real del sistema y modelos](capturas/02_estado_sistema_terminal.png)
+## 3. Qué hace la demo
 
-**Terminal - Captura 3 - Chat real con Nemotron vía OpenCode (opción 1)**
-![Terminal - Chat real con Nemotron](capturas/03_chat_nemotron_terminal.png)
+### 3.1 Aplicación de terminal
 
-**Terminal - Captura 4 - Informe de misión generado en disco (opción 5)**
-![Terminal - Informe de misión generado](capturas/04_informe_generado_terminal.png)
+Mission Control es una aplicación interactiva para la terminal, hecha con React 18 e Ink 5. Es la parte que habla con el modelo: cada petición ejecuta `opencode run` y muestra la respuesta.
 
-**Web - Captura 5 - Vista inicial de Mission Control (dashboard con métricas)**
-![Web - Vista inicial de Mission Control](capturas/05_web_vista_inicial.png)
+| Opción | Qué hace |
+|---|---|
+| 1. Chat | Envía una pregunta al modelo y muestra su respuesta |
+| 2. Generar código | Pide código al modelo a partir de una descripción |
+| 3. Estado del sistema | Muestra GPU, memoria, disco, versiones y modelos detectados |
+| 4. Analizar proyecto | Lista los archivos del proyecto con su tamaño |
+| 5. Generar informe | Guarda `informe_mision.md` con los datos del equipo |
+| 6. Cambiar modelo | Alterna entre los modelos Nemotron, incluido Ultra |
+| 7. Animación | Muestra una animación de lanzamiento |
+| 8. Salir | Cierra la aplicación |
 
-**Web - Captura 6 - Paneles explicativos (Qué es / Cómo se hizo / Qué demuestra)**
-![Web - Paneles explicativos](capturas/06_web_panels.png)
+Table: Opciones del menú.
 
+![Menú principal de la aplicación de terminal.](capturas/01_menu_principal_terminal.png)
+
+![Estado del sistema, con los modelos Nemotron que detecta OpenCode.](capturas/02_estado_sistema_terminal.png)
+
+![Respuesta de Nemotron 3.5 Lightning a una pregunta escrita en la demo.](capturas/03_chat_nemotron_terminal.png)
+
+![Informe generado y guardado en disco.](capturas/04_informe_generado_terminal.png)
+
+### 3.2 Página web
+
+La página resume los datos de Nemotron 3 Ultra con una red de partículas animada y contadores. Es un único archivo HTML sin dependencias, publicado en Vercel. **No llama a ningún modelo**: es una presentación visual, y por eso funciona aunque el ordenador esté apagado.
+
+![Página web con los datos principales del modelo.](capturas/05_web_vista_inicial.png)
+
+![Paneles explicativos de la página web.](capturas/06_web_panels.png)
+
+## 4. Conclusiones
+
+La práctica muestra que OpenCode permite usar modelos Nemotron desde la terminal e integrarlos en una aplicación propia con muy poco código: basta con ejecutar un comando y leer su salida.
+
+**Lo que mejor ha funcionado:**
+
+- Cambiar de modelo solo requiere cambiar su identificador.
+- El modelo no se limita a responder: a través de OpenCode también creó un archivo en el proyecto.
+
+**Limitaciones:**
+
+- No se ha podido evaluar la calidad de Nemotron 3 Ultra, porque no hubo acceso con créditos.
+- La demo de terminal necesita conexión a internet y OpenCode configurado.
+- El código generado por IA necesita revisión. Los contadores negativos y el fallo de `npm start` solo se detectaron al probar.
+
+**Siguiente paso:** repetir las mismas preguntas con Nemotron 3 Ultra y comparar las respuestas con las de Nemotron 3.5 Lightning.
+
+## 5. Referencias
+
+NVIDIA. (2026). *NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16* [Ficha del modelo]. Hugging Face. <https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16>
+
+Ollama. (s. f.). *OpenCode*. Recuperado el 20 de diciembre de 2026, de <https://docs.ollama.com/integrations/opencode>

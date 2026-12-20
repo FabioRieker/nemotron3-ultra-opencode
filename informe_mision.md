@@ -1,13 +1,12 @@
 # Informe de Misión — NVIDIA Mission Control
 
-**Generado:** 20/12/2026, 13:38:27
+**Generado:** 20/12/2026, 14:10:48
 **Alumno:** Fabio Rieker
 **Fecha práctica:** 20 de diciembre de 2026
 **Modelo (activo):** opencode/nemotron-3.5-lightning-free
 **Herramienta:** OpenCode
 
 ## Sistema
-- Host: elseto@portfb
 - GPU: NVIDIA GeForce RTX 3050 Laptop GPU, 4096 MiB, 580.178.04
 - Node: v24.21.0 / npm 11.19.0
 - OpenCode: opencode v2.5.1
@@ -17,25 +16,27 @@ ollama/nemotron-3-ultra:cloud
 opencode/nemotron-3.5-lightning-free
 opencode/nemotron-3.5-super-vl-free
 
-## Archivos del proyecto (19)
-- Entrega_Nemotron3Ultra_FabioRieker.pdf (486.7 KB)
-- capturas/01_respuesta_real_nemotron.png (104.4 KB)
-- capturas/02_estado_real_sistema.png (98.1 KB)
-- capturas/03_generacion_archivo_real.png (102.6 KB)
-- capturas/04_demo_web.png (91.8 KB)
-- capturas_terminal/01_menu_principal.png (92.8 KB)
-- capturas_terminal/02_estado_sistema.png (115.8 KB)
-- capturas_terminal/03_chat_nemotron.png (75.7 KB)
-- capturas_terminal/04_informe_generado.png (84.3 KB)
-- demo/README.md (2.1 KB)
+## Archivos del proyecto (21)
+- Entrega_Nemotron3Ultra_FabioRieker.pdf (846.7 KB)
+- README.md (2.6 KB)
+- capturas/01_menu_principal_terminal.png (89.6 KB)
+- capturas/02_estado_sistema_terminal.png (111.3 KB)
+- capturas/03_chat_nemotron_terminal.png (65.6 KB)
+- capturas/04_informe_generado_terminal.png (123.7 KB)
+- capturas/05_web_vista_inicial.png (163.5 KB)
+- capturas/06_web_panels.png (165.0 KB)
+- demo/README.md (0.6 KB)
 - demo/index.html (24.4 KB)
-- demo/mission-control.mjs (19.7 KB)
-- demo/mission_control.py (15.0 KB)
-- demo/package-lock.json (31.8 KB)
-- demo/package.json (0.4 KB)
+- demo/mission-control.mjs (18.7 KB)
+- demo/package-lock.json (31.9 KB)
+- demo/package.json (0.5 KB)
 - demo/run.sh (0.2 KB)
-- entrega.html (25.7 KB)
-- entrega.md (15.3 KB)
+- entrega.html (27.8 KB)
+- entrega.md (7.7 KB)
+- herramientas/generar.sh (0.5 KB)
+- herramientas/plantilla.html (3.6 KB)
+- index.html (27.8 KB)
+- informe_mision.md (1.4 KB)
 - prueba_ia.md (0.1 KB)
 
 ## Conclusión

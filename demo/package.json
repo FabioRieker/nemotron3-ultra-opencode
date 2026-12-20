@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Demo TUI avanzada (React + Ink) - NVIDIA Nemotron 3 Ultra en OpenCode",
+  "description": "Aplicación de terminal (React + Ink) que usa modelos Nemotron a través de OpenCode",
   "scripts": {
     "start": "node mission-control.mjs",
     "demo": "node mission-control.mjs"
@@ -14,5 +14,8 @@
     "ink-gradient": "^3.0.0",
     "ink-spinner": "^5.0.0",
     "react": "^18.3.1"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }

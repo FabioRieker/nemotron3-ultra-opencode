@@ -1,5 +1,4 @@
 node_modules/
-demo/node_modules/
 .vercel/
+.omc/
 *.log
-.vercel

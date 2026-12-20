@@ -1,5 +1,5 @@
 <!--
-PROMPT USADO PARA GENERAR ESTA DEMO (Nemotron 3 Ultra en OpenCode):
+PROMPT DE DISEÑO DE ESTA DEMO (ejecutada en OpenCode con el modelo Big Pickle; después se corrigió y se revisó el contenido):
 "Crea un único archivo demo/index.html (HTML+CSS+JS vanilla, sin dependencias externas, offline) llamado 'NVIDIA Mission Control'. Tema oscuro (#0f0f10/#1a1a1a) con acento rojo #D32F2F. Debe incluir: (1) hero con título 'NVIDIA Mission Control', subtítulo sobre Nemotron 3 Ultra en OpenCode y badge 'Powered by Nemotron 3 Ultra + OpenCode'; (2) fondo animado en <canvas> con red de partículas/nodos conectados en rojo sutil; (3) 4 tarjetas de métricas con contadores animados al cargar (ej. '1 Modelo', '1 Prompt', '< 3 min Demo', '100% Funcional'); (4) panel explicativo con secciones 'Qué es', 'Cómo se hizo', 'Qué demuestra' con contenido real sobre NVIDIA Nemotron 3 Ultra usado a través de OpenCode; (5) botón 'Lanzar demo' que dispare un efecto visual boom (pulso/onda/flash rojo) y reinicie contadores; (6) diseño responsive y aspecto profesional. Incluye este prompt como comentario HTML al inicio."
 -->
 <!DOCTYPE html>
@@ -467,7 +467,7 @@ PROMPT USADO PARA GENERAR ESTA DEMO (Nemotron 3 Ultra en OpenCode):
       </div>
       <div class="status">
         <span class="dot"></span>
-        <span>Sistema activo · Demo en vivo</span>
+        <span>Demo visual · Sin conexión al modelo</span>
       </div>
     </header>
 
@@ -476,48 +476,48 @@ PROMPT USADO PARA GENERAR ESTA DEMO (Nemotron 3 Ultra en OpenCode):
         <p class="eyebrow">Práctica de Interfaces / Herramientas de IA</p>
         <h1>NVIDIA <span class="accent">Mission</span> Control</h1>
         <p class="subtitle">
-          Dashboard interactivo generado con <strong>NVIDIA Nemotron 3 Ultra</strong> a través de <strong>OpenCode</strong>.
-          Una demostración práctica de cómo un modelo de IA puede construir una interfaz funcional a partir de un solo prompt.
+          Panel visual sobre <strong>NVIDIA Nemotron 3 Ultra</strong> y su uso desde <strong>OpenCode</strong>.
+          La demo que conversa con un modelo Nemotron es la aplicación de terminal incluida en el repositorio.
         </p>
         <div class="badge">
           <span class="badge-icon" aria-hidden="true"></span>
-          <span>Powered by Nemotron 3 Ultra + OpenCode</span>
+          <span>Nemotron 3 Ultra + OpenCode</span>
         </div>
       </div>
       <div class="hero-cta">
         <button class="btn-launch" id="launchBtn" type="button">Lanzar demo</button>
-        <p class="cta-note">Pulsa para disparar el efecto visual y reiniciar las métricas en vivo.</p>
+        <p class="cta-note">Pulsa para disparar el efecto visual y reiniciar los contadores.</p>
       </div>
     </section>
 
-    <section class="metrics reveal" aria-label="Métricas de la demo">
+    <section class="metrics reveal" aria-label="Datos de Nemotron 3 Ultra según su ficha oficial">
       <article class="metric-card">
-        <div class="metric-value"><span class="num-accent" data-target="1" data-suffix="">0</span></div>
-        <div class="metric-label">Modelo IA</div>
-        <div class="metric-note">Nemotron 3 Ultra como motor de generación.</div>
+        <div class="metric-value"><span class="num-accent" data-target="550" data-suffix=" B">0</span></div>
+        <div class="metric-label">Parámetros totales</div>
+        <div class="metric-note">550.000 millones de parámetros.</div>
       </article>
       <article class="metric-card">
-        <div class="metric-value"><span class="num-accent" data-target="1" data-suffix="">0</span></div>
-        <div class="metric-label">Prompt</div>
-        <div class="metric-note">Una instrucción clara para construir toda la demo.</div>
+        <div class="metric-value"><span class="num-accent" data-target="55" data-suffix=" B">0</span></div>
+        <div class="metric-label">Parámetros activos</div>
+        <div class="metric-note">Los que intervienen en cada token (MoE).</div>
       </article>
       <article class="metric-card">
-        <div class="metric-value"><span class="num-accent" data-target="3" data-prefix="&lt; " data-suffix=" min">0</span></div>
-        <div class="metric-label">Tiempo de demo</div>
-        <div class="metric-note">De la idea a una interfaz funcional en minutos.</div>
+        <div class="metric-value"><span class="num-accent" data-target="1" data-suffix=" M">0</span></div>
+        <div class="metric-label">Tokens de contexto</div>
+        <div class="metric-note">Longitud máxima de contexto.</div>
       </article>
       <article class="metric-card">
-        <div class="metric-value"><span class="num-accent" data-target="100" data-suffix="%">0</span></div>
-        <div class="metric-label">Funcional</div>
-        <div class="metric-note">HTML, CSS y JS vanilla. Sin dependencias externas.</div>
+        <div class="metric-value"><span class="num-accent" data-target="10">0</span></div>
+        <div class="metric-label">Idiomas</div>
+        <div class="metric-note">Entre ellos, el español.</div>
       </article>
     </section>
 
     <div class="section-header reveal">
       <div>
-        <h2>Qué demuestra esta <span>demo</span></h2>
+        <h2>Qué hay detrás de esta <span>demo</span></h2>
       </div>
-      <p>Contexto real de la práctica: qué es la tecnología, cómo se usó y qué evidencia aporta.</p>
+      <p>Qué es la tecnología, cómo se hizo la página y qué aporta. Cifras: ficha oficial de NVIDIA en Hugging Face.</p>
     </div>
 
     <section class="panels reveal">
@@ -538,16 +538,16 @@ PROMPT USADO PARA GENERAR ESTA DEMO (Nemotron 3 Ultra en OpenCode):
 
       <article class="panel">
         <span class="panel-tag">02 · Cómo se hizo</span>
-        <h3>De un prompt a un producto</h3>
+        <h3>De un prompt a una página</h3>
         <p>
-          La demo se construyó pidiendo al modelo, desde OpenCode, una página única con estética profesional,
-          animaciones y contenido explicativo. El resultado se revisó y se ajustó para que fuera claro, funcional y presentable.
+          La página se generó desde OpenCode con el modelo Big Pickle, a partir de un prompt con requisitos
+          visuales y funcionales. Después se revisó y se corrigió a partir de las pruebas.
         </p>
         <ul>
-          <li>Se definió un objetivo concreto: un dashboard con efecto "boom".</li>
-          <li>Se escribió un prompt con requisitos visuales y funcionales.</li>
-          <li>Se generó el código en una sola pasada y se validó en el navegador.</li>
-          <li>Se corrigieron detalles de estilo/comportamiento para la entrega final.</li>
+          <li>Un solo archivo HTML, CSS y JavaScript, sin dependencias.</li>
+          <li>Red de partículas dibujada en un elemento canvas.</li>
+          <li>Contadores animados con requestAnimationFrame.</li>
+          <li>Corregido un error que mostraba valores negativos en los contadores.</li>
         </ul>
       </article>
 
@@ -579,13 +579,13 @@ PROMPT USADO PARA GENERAR ESTA DEMO (Nemotron 3 Ultra en OpenCode):
       </div>
       <div class="flow-arrow" aria-hidden="true">→</div>
       <div class="flow-node highlight">
-        <strong>Nemotron 3 Ultra</strong>
-        <span>Genera la solución</span>
+        <strong>Modelo Nemotron</strong>
+        <span>Genera la respuesta</span>
       </div>
       <div class="flow-arrow" aria-hidden="true">→</div>
       <div class="flow-node">
         <strong>Resultado</strong>
-        <span>Dashboard funcional</span>
+        <span>Texto, código o archivos</span>
       </div>
     </div>
 
@@ -695,9 +695,11 @@ PROMPT USADO PARA GENERAR ESTA DEMO (Nemotron 3 Ultra en OpenCode):
         const prefix = el.getAttribute('data-prefix') || '';
         const suffix = el.getAttribute('data-suffix') || '';
         const duration = 1400;
-        const start = performance.now();
+        let start = null;
 
         function tick(now) {
+          // Se parte del reloj de requestAnimationFrame: mezclarlo con performance.now() daba valores negativos
+          if (start === null) start = now;
           const progress = Math.min((now - start) / duration, 1);
           // easeOutCubic
           const eased = 1 - Math.pow(1 - progress, 3);

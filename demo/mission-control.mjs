@@ -21,7 +21,6 @@ import Spinner from 'ink-spinner';
 import {spawn, execSync} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import os from 'node:os';
 import {fileURLToPath} from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -65,9 +64,7 @@ function getSystemInfo() {
  const models = safe("opencode models 2>/dev/null | grep -i nemotron | head -10");
  const mem = safe("free -h | head -2");
  const disk = safe("df -h . | tail -1");
- const user = os.userInfo().username;
- const host = os.hostname();
- return {gpu, node, npm, opencodeVer, ollamaList, models, mem, disk, user, host};
+ return {gpu, node, npm, opencodeVer, ollamaList, models, mem, disk};
 }
 
 function getProjectFiles() {
@@ -76,7 +73,7 @@ function getProjectFiles() {
  let items = [];
  try { items = fs.readdirSync(dir, {withFileTypes: true}); } catch { return acc; }
  for (const it of items) {
- if (it.name === 'node_modules' || it.name === '.git') continue;
+ if (it.name === 'node_modules' || it.name.startsWith('.')) continue;
  const full = path.join(dir, it.name);
  const rel = path.relative(CWD, full);
  if (it.isDirectory()) { acc.push({rel, type: 'dir'}); walk(full, depth+1, acc); }
@@ -90,27 +87,15 @@ function getProjectFiles() {
  return walk(CWD);
 }
 
-const BANNER_LINES = [
- '███╗  ██╗██╗  ██╗██╗██████╗ ██╗ █████╗ ',
- '████╗  ██║██║  ██║██║██╔══██╗██║██╔══██╗',
- '██╔██╗ ██║██║  ██║██║██║  ██║██║███████║',
- '██║╚██╗██║╚██╗ ██╔╝██║██║  ██║██║██╔══██║',
- '██║ ╚████║ ╚████╔╝ ██║██████╔╝██║██║  ██║',
- '╚═╝  ╚═══╝  ╚═══╝  ╚═╝╚═════╝ ╚═╝╚═╝  ╚═╝',
- '  MISSION CONTROL  ·  Nemotron + OpenCode',
-];
-
-function Banner() {
- const tick = useTicker(120);
- const colors = [RED, RED2, '#FF8A80', RED2, RED];
+function Banner({full}) {
  return React.createElement(Box, {flexDirection: 'column', marginBottom: 1},
- React.createElement(Gradient, {name: 'morning'},
+ full ? React.createElement(Gradient, {name: 'morning'},
  React.createElement(BigText, {text: 'NVIDIA', font: 'simple'})
- ),
- ...BANNER_LINES.map((l, i) => React.createElement(Text, {key: i, color: colors[(i + Math.floor(tick/3)) % colors.length], bold: true}, l)),
+ ) : null,
+ React.createElement(Text, {color: RED2, bold: true}, '  MISSION CONTROL  ·  Nemotron + OpenCode'),
  React.createElement(Box, {marginTop: 0},
  React.createElement(Text, {backgroundColor: RED, color: WHITE, bold: true}, '  POWERED BY NVIDIA NEMOTRON + OPENCODE  '),
- React.createElement(Text, {color: DIM}, '  interactivo · real · terminal')
+ React.createElement(Text, {color: DIM}, '  aplicación de terminal')
  )
  );
 }
@@ -212,30 +197,11 @@ function runOpenCode(prompt, model, onData, onDone) {
  return child;
 }
 
-function runOllama(prompt, model, onData, onDone) {
- // Real execution via ollama (supports nemotron-3-ultra:cloud)
- const args = ['run', model, prompt];
- let out = '';
- let err = '';
- const child = spawn('ollama', args, {cwd: CWD, env: process.env, stdio: ['ignore','pipe','pipe']});
- child.stdout.on('data', d => { out += d.toString(); onData(out, err); });
- child.stderr.on('data', d => { err += d.toString(); onData(out, err); });
- child.on('error', e => { err += e.message; onDone(out, err, 1); });
- child.on('close', code => onDone(out, err, code));
- return child;
-}
-
-function runModel(prompt, model, onData, onDone) {
- // model format: "ollama:<name>" or "opencode:<id>" or plain opencode id
- if (model.startsWith('ollama:')) return runOllama(prompt, model.slice('ollama:'.length), onData, onDone);
- if (model.startsWith('opencode:')) return runOpenCode(prompt, model.slice('opencode:'.length), onData, onDone);
- return runOpenCode(prompt, model, onData, onDone);
-}
-
 function App() {
  const {exit} = useApp();
  const [screen, _setScreen] = useState('boot'); // boot, menu, ask, running, result, info, files, report
- const setScreen = (v)=>{screenRef.current=v; _setScreen(v);};
+ // Limpiar al cambiar de pantalla evita restos cuando la anterior era más alta que la terminal
+ const setScreen = (v)=>{ if (v !== screenRef.current) process.stdout.write('\x1b[2J\x1b[3J\x1b[H'); screenRef.current=v; _setScreen(v);};
  const [selected, setSelected] = useState(0);
  const [input, _setInput] = useState('');
  const setInput = (v)=>{ const nv = typeof v==='function'?v(inputRef.current):v; inputRef.current=nv; _setInput(nv); };
@@ -251,11 +217,11 @@ function App() {
  const screenRef = useRef('boot');
 
  const menuItems = [
- {label: '[1] Chat con Nemotron (REAL)', hint: 'pregunta lo que quieras, responde en vivo', action:'ask'},
- {label: '[2] Generar codigo con IA (REAL)', hint: 'pide código/función y lo genera', action:'code'},
- {label: '[3] Estado real del sistema/GPU', hint: 'nvidia-smi, RAM, modelos, entorno', action:'info'},
- {label: '[4] Analizar proyecto real', hint: 'lee archivos reales del directorio', action:'files'},
- {label: '[5] Generar informe de mision (REAL)', hint: 'crea informe_mision.md en disco', action:'report'},
+ {label: '[1] Chat con Nemotron', hint: 'pregunta lo que quieras, responde en vivo', action:'ask'},
+ {label: '[2] Generar código con IA', hint: 'pide código/función y lo genera', action:'code'},
+ {label: '[3] Estado del sistema y GPU', hint: 'nvidia-smi, RAM, modelos, entorno', action:'info'},
+ {label: '[4] Analizar proyecto', hint: 'lista los archivos del directorio', action:'files'},
+ {label: '[5] Generar informe de misión', hint: 'crea informe_mision.md en disco', action:'report'},
  {label: '[6] Cambiar modelo Nemotron', hint: 'alternar modelo disponible', action:'model'},
  {label: '[7] BOOM: demo visual', hint: 'animación de lanzamiento', action:'boom'},
  {label: '[8] Salir', hint: '', action:'quit'},
@@ -292,14 +258,13 @@ function App() {
  if (action === 'model') {
  const choices = [
  DEFAULT_MODEL,
- 'opencode/big-pickle',
  'opencode/nemotron-3.5-super-vl-free',
- 'ollama:nemotron-3-ultra:cloud',
+ 'ollama/nemotron-3-ultra:cloud',
  ];
  const i = choices.indexOf(modelRef.current);
  const next = choices[(i + 1) % choices.length];
  setModel(next);
- const ultraNote = next.startsWith('ollama:nemotron-3-ultra')
+ const ultraNote = next.startsWith('ollama/')
  ? '\n\n ULTRA CLOUD (Ollama): requiere haber iniciado sesión (link de connect) y tener créditos. Si da 402, añade saldo en https://ollama.com/plans.'
  : '\n\nEste modelo se ejecuta vía OpenCode (localmente configurado).';
  setResult({title:'MODELO CAMBIADO', content:`Modelo activo: ${next}${ultraNote}\n\nModelos Nemotron en OpenCode:\n${safe("opencode models 2>/dev/null | grep -i nemotron")}\n\nOllama local:\n${safe("ollama list 2>/dev/null | head -5")}`});
@@ -310,7 +275,6 @@ function App() {
  const info = getSystemInfo();
  setSysInfo(info);
  const content = [
- `Host: ${info.user}@${info.host}`,
  `GPU: ${info.gpu}`,
  `Node: ${info.node}  npm: ${info.npm}`,
  `OpenCode: ${info.opencodeVer}`,
@@ -328,9 +292,9 @@ function App() {
  info.disk,
  '',
  `Modelo Ultra (cloud): ${ULTRA_MODEL}`,
- `Modelo activo (real, verificado): ${DEFAULT_MODEL}`,
+ `Modelo activo: ${model}`,
  ].join('\n');
- setResult({title:' ESTADO REAL DEL SISTEMA', content});
+ setResult({title:'ESTADO DEL SISTEMA', content});
  setScreen('info');
  return;
  }
@@ -342,7 +306,7 @@ function App() {
  return ` ${f.rel}  (${kb} KB)`;
  });
  const summary = `Proyecto: ${CWD}\nTotal items: ${files.length} (sin node_modules)\n\n` + lines.join('\n');
- setResult({title:' ARCHIVOS REALES DEL PROYECTO', content: summary});
+ setResult({title:'ARCHIVOS DEL PROYECTO', content: summary});
  setScreen('files');
  return;
  }
@@ -358,7 +322,6 @@ function App() {
 **Herramienta:** OpenCode
 
 ## Sistema
-- Host: ${info.user}@${info.host}
 - GPU: ${info.gpu}
 - Node: ${info.node} / npm ${info.npm}
 - OpenCode: ${info.opencodeVer}
@@ -374,7 +337,7 @@ Demo interactiva ejecutada. La integración Nemotron + OpenCode permite generar 
 `;
  const outPath = path.join(CWD, 'informe_mision.md');
  fs.writeFileSync(outPath, report, 'utf8');
- setResult({title:'INFORME GENERADO (archivo real)', content:`Archivo creado:\n${outPath}\n\n--- Vista previa ---\n\n${report.slice(0,1200)}`});
+ setResult({title:'INFORME GENERADO', content:`Archivo creado:\n${outPath}\n\n--- Vista previa ---\n\n${report.slice(0,1200)}`});
  setScreen('report');
  return;
  }
@@ -388,12 +351,12 @@ Demo interactiva ejecutada. La integración Nemotron + OpenCode permite generar 
  setBusy(true);
  setLiveOut('');
  setScreen('running');
- childRef.current = runModel(prompt, activeModel, (out, err) => {
+ childRef.current = runOpenCode(prompt, activeModel, (out, err) => {
  setLiveOut((out + (err ? '\n[stderr]\n'+err : '')).slice(-4000));
  }, (out, err, code) => {
  setBusy(false);
  const final = (out || '').trim() || (err || '').trim() || '(sin salida)';
- setResult({title:` Respuesta de Nemotron (${activeModel})`, content: final + `\n\n[exit code: ${code}]`});
+ setResult({title:`Respuesta de ${activeModel}`, content: final + `\n\n[exit code: ${code}]`});
  setScreen('result');
  });
  }
@@ -403,7 +366,7 @@ Demo interactiva ejecutada. La integración Nemotron + OpenCode permite generar 
  if (screen === 'boom') return React.createElement(BoomAnim, {onDone: () => setScreen('menu')});
 
  return React.createElement(Box, {flexDirection:'column', paddingX:1},
- React.createElement(Banner),
+ React.createElement(Banner, {full: screen === 'menu'}),
  React.createElement(StatusBar, {model, busy}),
  React.createElement(Text,{color:'#333333'}, '─'.repeat(80)),
  screen === 'menu' ? React.createElement(Menu, {items: menuItems, selected, title:'MENÚ INTERACTIVO — elige una acción (↑↓ + Enter, o 1-8, q salir)'}) : null,
@@ -414,7 +377,7 @@ Demo interactiva ejecutada. La integración Nemotron + OpenCode permite generar 
  ),
  React.createElement(TextInputLine,{label:'Tu prompt:', value:input})
  ) : null,
- screen === 'running' ? React.createElement(BoxPanel,{title:'⏳ NEMOTRON TRABAJANDO (llamada real a OpenCode)...', color:YELLOW},
+ screen === 'running' ? React.createElement(BoxPanel,{title:'⏳ NEMOTRON TRABAJANDO (llamada real)...', color:YELLOW},
  React.createElement(Text,{color:YELLOW}, React.createElement(Spinner,{type:'dots'}), ' Esperando respuesta del modelo... (Esc para cancelar)'),
  React.createElement(Text,{color:DIM}, ' '),
  ...liveOut.split('\n').slice(-18).map((l,i)=>React.createElement(Text,{key:i,color:WHITE,wrap:'truncate-end'}, l))
@@ -459,7 +422,7 @@ function BoomAnim({onDone}) {
  React.createElement(Text,{color:RED2, bold:true}, '╔'+'═'.repeat(w-2)+'╗'),
  ...lines.map((l,i)=>React.createElement(Text,{key:i,color: i===mid?WHITE:RED}, '║'+l.padEnd(w-2).slice(0,w-2)+'║')),
  React.createElement(Text,{color:RED2, bold:true}, '╚'+'═'.repeat(w-2)+'╝'),
- React.createElement(Text,{backgroundColor:RED,color:WHITE,bold:true}, '  MISIÓN LANZADA — NEMOTRON 3 ULTRA + OPENCODE  ')
+ React.createElement(Text,{backgroundColor:RED,color:WHITE,bold:true}, '  MISIÓN LANZADA — NEMOTRON + OPENCODE  ')
  );
 }
 
