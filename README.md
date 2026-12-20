@@ -17,7 +17,7 @@ https://github.com/FabioRieker/nemotron3-ultra-opencode
 
 ## Despliegue
 
-PUBLIC_DEPLOY_URL
+https://nemotron3-ultra-opencode.vercel.app
 
 ## Ejecutar la demo TUI
 
