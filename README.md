@@ -2,6 +2,8 @@
 
 Práctica de Interfaces / Herramientas de IA. Explica qué es Nemotron 3 Ultra y cómo se usa desde OpenCode, con una aplicación de terminal que conversa con un modelo Nemotron.
 
+**La demo funciona con NVIDIA Nemotron a través de OpenCode.** Uso Nemotron 3.5 Lightning porque Nemotron 3 Ultra requiere créditos de pago. Ultra está integrado en el menú.
+
 **Alumno:** Fabio Rieker · **Fecha:** 20 de diciembre de 2026
 
 ![Aplicación de terminal mostrando una respuesta del modelo](capturas/03_chat_nemotron_terminal.png)

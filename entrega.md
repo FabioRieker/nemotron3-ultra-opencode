@@ -46,6 +46,8 @@ No incluye un modelo propio: se conecta a distintos proveedores, y cada modelo s
 
 ## 2. Cómo se hizo la demo
 
+**La demo funciona con NVIDIA Nemotron a través de OpenCode.** Uso Nemotron 3.5 Lightning porque Nemotron 3 Ultra requiere créditos de pago. Ultra está integrado en el menú.
+
 ### 2.1 Qué modelo se usó en cada parte
 
 | Parte | Modelo | Resultado |
@@ -57,7 +59,7 @@ No incluye un modelo propio: se conecta a distintos proveedores, y cada modelo s
 
 Table: Modelos usados en la práctica.
 
-**Nemotron 3 Ultra está configurado y OpenCode lo detecta, pero no llegó a generar respuestas** porque la cuenta no tiene créditos. La demo funciona con Nemotron 3.5 Lightning, otro modelo de la misma familia con acceso gratuito. Con créditos, basta con cambiar de modelo en el menú.
+Nemotron 3.5 Lightning es de la misma familia y tiene acceso gratuito. Con créditos, basta con elegir Ultra en la opción 6 del menú.
 
 ### 2.2 Uso de Nemotron desde OpenCode
 
