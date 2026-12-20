@@ -356,7 +356,7 @@ Demo interactiva ejecutada. La integración Nemotron + OpenCode permite generar 
  }, (out, err, code) => {
  setBusy(false);
  const final = (out || '').trim() || (err || '').trim() || '(sin salida)';
- setResult({title:`Respuesta de ${activeModel}`, content: final + `\n\n[exit code: ${code}]`});
+ setResult({title:`Respuesta de ${activeModel}`, content: `Pregunta: ${prompt}\n\n${final}\n\n[exit code: ${code}]`});
  setScreen('result');
  });
  }
