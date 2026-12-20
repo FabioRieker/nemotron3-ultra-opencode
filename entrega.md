@@ -143,6 +143,10 @@ Mostrar, de forma técnica y real, cómo **NVIDIA Nemotron 3 Ultra** usado a tra
 
 **Versión web (entregable):** `demo/index.html` (HTML/CSS/JS vanilla, offline, un solo archivo) con canvas de partículas y botón "Lanzar demo".
 
+### 4.2.1 ¿La web desplegada habla con la IA?
+
+**No.** La versión web (`demo/index.html`, publicada en Vercel) es una demo **visual y offline**: no realiza llamadas al modelo. Funciona con el PC apagado porque es contenido estático servido por Vercel. La parte que **sí habla con Nemotron de verdad** es la **demo TUI** (`demo/mission-control.mjs`): ejecuta `opencode run -m <modelo> "<prompt>"` desde la terminal y muestra la respuesta real del modelo. Por eso la TUI necesita el ordenador encendido y con OpenCode configurado, mientras que la web solo necesita internet para verse.
+
 ### 4.3 ¿Qué demuestra del modelo?
 - **Uso real (no simulado):** la app invoca al modelo y muestra su salida real.
 - **Interacción bidireccional:** el usuario decide qué pedir y obtiene resultados útiles (texto, código, archivos).

@@ -308,6 +308,15 @@
  <div class="meta-value">Qué es y una demo</div>
  </div>
  <div class="cover-badge">Demo incluida: NVIDIA Mission Control (HTML/CSS/JS)</div>
+ <div class="links-block">
+ <strong>Enlaces de la entrega</strong>
+ <ul>
+ <li>Documento online (Vercel): <a href="https://nemotron3-ultra-opencode.vercel.app/">https://nemotron3-ultra-opencode.vercel.app/</a></li>
+ <li>Repositorio público (GitHub): <a href="https://github.com/FabioRieker/nemotron3-ultra-opencode">https://github.com/FabioRieker/nemotron3-ultra-opencode</a></li>
+ <li>Demo web interactiva: <a href="https://nemotron3-ultra-opencode.vercel.app/demo/index.html">https://nemotron3-ultra-opencode.vercel.app/demo/index.html</a></li>
+ <li>PDF de la entrega: <a href="https://nemotron3-ultra-opencode.vercel.app/Entrega_Nemotron3Ultra_FabioRieker.pdf">https://nemotron3-ultra-opencode.vercel.app/Entrega_Nemotron3Ultra_FabioRieker.pdf</a></li>
+ </ul>
+ </div>
  <div class="cover-footer">
  Documento preparado para impresión en A4 · Acento visual: rojo #D32F2F
  </div>
@@ -467,6 +476,14 @@ git init</code></pre>
  <p><strong>Por qué impresiona a nivel técnico:</strong> UI declarativa con componentes React en terminal, estado con hooks (<code>useState/useEffect/useRef</code>), input de teclado en tiempo real (<code>useInput</code>), spawn de procesos reales, lectura/escritura de archivos y métricas del sistema.</p>
  <p><strong>Versión web (entregable):</strong> <code>demo/index.html</code> (HTML/CSS/JS vanilla, offline, un solo archivo) con canvas de partículas y botón "Lanzar demo".</p>
 
+ <h3>4.2.1 ¿La web desplegada habla con la IA?</h3>
+ <p>
+ <strong>No.</strong> La versión web (<code>demo/index.html</code>, publicada en Vercel) es una demo <strong>visual y offline</strong>: no realiza llamadas al modelo.
+ Funciona con el PC apagado porque es contenido estático servido por Vercel. La parte que <strong>sí habla con Nemotron de verdad</strong> es la <strong>demo TUI</strong>
+ (<code>demo/mission-control.mjs</code>): ejecuta <code>opencode run -m &lt;modelo&gt; &quot;&lt;prompt&gt;&quot;</code> desde la terminal y muestra la respuesta real del modelo.
+ Por eso la TUI necesita el ordenador encendido y con OpenCode configurado, mientras que la web solo necesita internet para verse.
+ </p>
+
  <h3>4.3 ¿Qué demuestra del modelo?</h3>
  <ul>
  <li><strong>Uso real (no simulado):</strong> la app invoca al modelo y muestra su salida real.</li>
@@ -581,3 +598,16 @@ xdg-open demo/index.html</code></pre>
 <p><strong>Web - Captura 6 - Paneles explicativos (Qué es / Cómo se hizo / Qué demuestra)</strong></p>
 <img src="capturas/06_web_panels.png" alt="Web - Paneles explicativos" style="width:100%;max-width:100%;border:1px solid #d8bcbc;border-left:4px solid #D32F2F;border-radius:4px;margin:8px 0 18px 0;display:block;" />
 
+ <div class="links-block" style="margin-top:24px;">
+ <strong>Entrega publicada</strong>
+ <ul>
+ <li>Documento online (Vercel): <a href="https://nemotron3-ultra-opencode.vercel.app/">https://nemotron3-ultra-opencode.vercel.app/</a></li>
+ <li>Repositorio publico (GitHub): <a href="https://github.com/FabioRieker/nemotron3-ultra-opencode">https://github.com/FabioRieker/nemotron3-ultra-opencode</a></li>
+ <li>Demo web interactiva: <a href="https://nemotron3-ultra-opencode.vercel.app/demo/index.html">https://nemotron3-ultra-opencode.vercel.app/demo/index.html</a></li>
+ <li>PDF de la entrega: <a href="https://nemotron3-ultra-opencode.vercel.app/Entrega_Nemotron3Ultra_FabioRieker.pdf">https://nemotron3-ultra-opencode.vercel.app/Entrega_Nemotron3Ultra_FabioRieker.pdf</a></li>
+ </ul>
+ </div>
+
+ </div>
+</body>
+</html>
