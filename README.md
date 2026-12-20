@@ -13,7 +13,7 @@ Práctica de Interfaces / Herramientas de IA (NVIDIA). Fecha: 20 de diciembre de
 
 ## Repositorio
 
-PUBLIC_REPO_URL
+https://github.com/FabioRieker/nemotron3-ultra-opencode
 
 ## Despliegue
 
