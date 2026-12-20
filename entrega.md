@@ -62,7 +62,7 @@ Table: Modelos usados en la práctica.
 ### 2.2 Requisitos
 
 - Node.js 18 o superior y npm.
-- OpenCode instalado. Se usó la versión 2.5.1 en Linux.
+- OpenCode (`npm install -g @opencode/cli`). Se usó la versión 2.5.1 en Linux. El modelo gratuito no necesita cuenta.
 - Ollama con la sesión iniciada y créditos, solo para usar Nemotron 3 Ultra.
 
 ### 2.3 Pasos

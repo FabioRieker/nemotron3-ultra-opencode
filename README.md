@@ -17,34 +17,78 @@ Práctica de Interfaces / Herramientas de IA. Explica qué es Nemotron 3 Ultra y
 
 La demo de terminal habla con el modelo. La demo web es solo visual y no llama a ninguno.
 
-## Probar la demo de terminal
+## Ejecutar la demo de terminal
 
-Necesitas Node.js 18 o superior y [OpenCode](https://opencode.ai) instalado y configurado.
+Funciona en Linux, macOS y Windows con WSL. Necesitas conexión a internet. **No hace falta cuenta, clave ni tarjeta gráfica**: el modelo predeterminado es gratuito y se ejecuta en la nube.
+
+### 1. Instalar los requisitos
+
+Instala [Node.js](https://nodejs.org) 18 o superior y después OpenCode:
+
+```bash
+npm install -g @opencode/cli
+```
+
+Comprueba que los dos responden con un número de versión:
+
+```bash
+node --version
+opencode --version
+```
+
+### 2. Descargar el proyecto
 
 ```bash
 git clone https://github.com/FabioRieker/nemotron3-ultra-opencode.git
 cd nemotron3-ultra-opencode/demo
 npm install
+```
+
+### 3. Arrancar
+
+Desde la carpeta `demo`:
+
+```bash
 npm start
 ```
 
-Prueba rápida:
+Tras unos segundos aparece este menú:
 
-1. Pulsa `3` para ver tu GPU, la memoria y los modelos detectados. Vuelve con `Esc`.
-2. Pulsa `1`, escribe una pregunta y pulsa `Enter` para recibir la respuesta del modelo.
-3. Pulsa `5` para guardar `informe_mision.md` en la raíz del proyecto.
+![Menú principal de la aplicación](capturas/01_menu_principal_terminal.png)
 
-En el menú puedes usar las flechas y `Enter`, o los números del `1` al `8`. Con `q` sales.
+### 4. Probarla
+
+1. Pulsa `1`, escribe una pregunta y pulsa `Enter`. La respuesta del modelo tarda unos segundos.
+2. Pulsa `Esc` para volver al menú.
+3. Pulsa `3` para ver los datos de tu equipo y los modelos detectados.
+4. Vuelve con `Esc` y pulsa `5` para guardar un informe en `informe_mision.md`, en la raíz del proyecto. Sustituye al de ejemplo.
+5. Vuelve con `Esc` y pulsa `q` para salir.
+
+### Si algo falla
+
+| Problema | Solución |
+|---|---|
+| `opencode: command not found` o `spawn opencode ENOENT` | OpenCode no está instalado o la terminal no lo encuentra. Repite el paso 1 y abre una terminal nueva |
+| `Cannot find package 'ink'` | Ejecuta `npm install` dentro de la carpeta `demo` |
+| `402 Payment Required` o `Add usage credits` | Has elegido Nemotron 3 Ultra sin créditos. Pulsa `6` hasta volver a `opencode/nemotron-3.5-lightning-free` |
+| La pantalla se ve cortada | Agranda la ventana de la terminal a unas 40 líneas de alto |
+| No aparece la GPU | Es normal sin una tarjeta NVIDIA. El chat funciona igual |
+
+## Ver la demo web
+
+Abre <https://nemotron3-ultra-opencode.vercel.app/demo/index.html>, o el archivo `demo/index.html` en tu navegador. No hay que instalar nada.
 
 ## Modelos
+
+La opción `6` del menú cambia de modelo:
 
 | Modelo | Estado |
 |---|---|
 | `opencode/nemotron-3.5-lightning-free` | Predeterminado. Gratuito y probado |
-| `opencode/nemotron-3.5-super-vl-free` | Disponible en la opción 6, sin probar |
-| `ollama/nemotron-3-ultra:cloud` | Disponible en la opción 6. Requiere sesión y créditos en Ollama |
+| `opencode/nemotron-3.5-super-vl-free` | Sin probar |
+| `ollama/nemotron-3-ultra:cloud` | Requiere [Ollama](https://ollama.com) configurado en OpenCode, sesión iniciada y créditos |
 
-Sin créditos, Nemotron 3 Ultra devuelve `402 Payment Required`. Por eso las respuestas de la demo y de las capturas son de Nemotron 3.5 Lightning, de la misma familia.
+No hubo créditos para usar Nemotron 3 Ultra, así que las respuestas de la demo y de las capturas son de Nemotron 3.5 Lightning, de la misma familia.
 
 El código de las demos se generó en OpenCode con el modelo Big Pickle y se revisó después.
 

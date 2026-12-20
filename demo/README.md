@@ -7,6 +7,8 @@ Dos demos independientes:
 
 ## Ejecutar la aplicación de terminal
 
+Con Node.js 18 o superior y OpenCode instalados, desde esta carpeta:
+
 ```bash
 npm install
 npm start
@@ -14,4 +16,4 @@ npm start
 
 También puedes usar `./run.sh`, que instala las dependencias si faltan.
 
-Los requisitos, los controles y los modelos disponibles están en el [README principal](../README.md).
+Las instrucciones completas, paso a paso, están en el [README principal](../README.md#ejecutar-la-demo-de-terminal).
