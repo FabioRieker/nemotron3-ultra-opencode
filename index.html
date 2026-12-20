@@ -191,30 +191,20 @@ no llegó a generar respuestas</strong> porque la cuenta no tiene
 créditos. La demo funciona con Nemotron 3.5 Lightning, otro modelo de la
 misma familia con acceso gratuito. Con créditos, basta con cambiar de
 modelo en el menú.</p>
-<h3 id="requisitos">2.2 Requisitos</h3>
-<ul>
-<li>Node.js 18 o superior y npm.</li>
-<li>OpenCode (<code>npm install -g @opencode/cli</code>). Se usó la
-versión 2.5.1 en Linux. El modelo gratuito no necesita cuenta.</li>
-<li>Ollama con la sesión iniciada y créditos, solo para usar Nemotron 3
-Ultra.</li>
-</ul>
-<h3 id="pasos">2.3 Pasos</h3>
-<p>Comprobar la instalación y ver los modelos Nemotron disponibles:</p>
-<pre class="bash"><code>opencode --version
-opencode models | grep -i nemotron</code></pre>
-<p>Hacer una pregunta directa a un modelo:</p>
-<pre class="bash"><code># Modelo gratuito, usado en la demo
+<h3 id="uso-de-nemotron-desde-opencode">2.2 Uso de Nemotron desde
+OpenCode</h3>
+<p>Ver los modelos Nemotron disponibles y hacer una pregunta
+directa:</p>
+<pre class="bash"><code>opencode models | grep -i nemotron
+
+# Modelo gratuito, usado en la demo
 opencode run -m opencode/nemotron-3.5-lightning-free &quot;Hola&quot;
 
-# Nemotron 3 Ultra, requiere créditos en Ollama
+# Nemotron 3 Ultra, requiere Ollama configurado y créditos
 opencode run -m ollama/nemotron-3-ultra:cloud &quot;Hola&quot;</code></pre>
-<p>Descargar y arrancar la demo:</p>
-<pre class="bash"><code>git clone https://github.com/FabioRieker/nemotron3-ultra-opencode.git
-cd nemotron3-ultra-opencode/demo
-npm install
-npm start</code></pre>
-<h3 id="problemas-encontrados">2.4 Problemas encontrados</h3>
+<p>La demo de terminal ejecuta este mismo comando con cada pregunta. La
+práctica se hizo en Linux con OpenCode 2.5.1.</p>
+<h3 id="problemas-encontrados">2.3 Problemas encontrados</h3>
 <table>
 <caption>Problemas y soluciones.</caption>
 <colgroup>
@@ -351,7 +341,74 @@ alt="Paneles explicativos de la página web." />
 <figcaption aria-hidden="true">Paneles explicativos de la página
 web.</figcaption>
 </figure>
-<h2 id="conclusiones">4. Conclusiones</h2>
+<h2 id="cómo-ejecutar-la-demo">4. Cómo ejecutar la demo</h2>
+<p>La demo de terminal funciona en Linux, macOS y Windows con WSL.
+Necesita conexión a internet, pero <strong>no hace falta cuenta, clave
+ni tarjeta gráfica</strong>: el modelo predeterminado es gratuito y se
+ejecuta en la nube.</p>
+<p><strong>Paso 1. Instalar los requisitos.</strong> Instalar Node.js 18
+o superior desde <a href="https://nodejs.org"
+class="uri">https://nodejs.org</a> y después OpenCode:</p>
+<pre class="bash"><code>npm install -g @opencode/cli</code></pre>
+<p>Comprobar que los dos responden con un número de versión:</p>
+<pre class="bash"><code>node --version
+opencode --version</code></pre>
+<p><strong>Paso 2. Descargar el proyecto.</strong></p>
+<pre class="bash"><code>git clone https://github.com/FabioRieker/nemotron3-ultra-opencode.git
+cd nemotron3-ultra-opencode/demo
+npm install</code></pre>
+<p><strong>Paso 3. Arrancar.</strong> Desde la carpeta
+<code>demo</code>:</p>
+<pre class="bash"><code>npm start</code></pre>
+<p><strong>Paso 4. Probarla.</strong></p>
+<ol type="1">
+<li>Pulsar <code>1</code>, escribir una pregunta y pulsar
+<code>Enter</code>. La respuesta tarda unos segundos.</li>
+<li>Pulsar <code>Esc</code> para volver al menú.</li>
+<li>Pulsar <code>3</code> para ver los datos del equipo y los modelos
+detectados.</li>
+<li>Volver con <code>Esc</code> y pulsar <code>5</code> para guardar un
+informe en <code>informe_mision.md</code>.</li>
+<li>Volver con <code>Esc</code> y pulsar <code>q</code> para salir.</li>
+</ol>
+<table>
+<caption>Problemas frecuentes al ejecutar la demo.</caption>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Si ocurre esto</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>opencode: command not found</code> o
+<code>spawn opencode ENOENT</code></td>
+<td>Repetir el paso 1 y abrir una terminal nueva</td>
+</tr>
+<tr class="even">
+<td><code>Cannot find package 'ink'</code></td>
+<td>Ejecutar <code>npm install</code> dentro de la carpeta
+<code>demo</code></td>
+</tr>
+<tr class="odd">
+<td><code>Add usage credits</code></td>
+<td>Pulsar <code>6</code> hasta volver a
+<code>opencode/nemotron-3.5-lightning-free</code></td>
+</tr>
+<tr class="even">
+<td>La pantalla se ve cortada</td>
+<td>Agrandar la ventana a unas 40 líneas de alto</td>
+</tr>
+</tbody>
+</table>
+<p>La demo web no necesita instalación: basta con abrir <a
+href="https://nemotron3-ultra-opencode.vercel.app/demo/index.html"
+class="uri">https://nemotron3-ultra-opencode.vercel.app/demo/index.html</a>.</p>
+<h2 id="conclusiones">5. Conclusiones</h2>
 <p>La práctica muestra que OpenCode permite usar modelos Nemotron desde
 la terminal e integrarlos en una aplicación propia con muy poco código:
 basta con ejecutar un comando y leer su salida.</p>
@@ -374,7 +431,7 @@ probar.</li>
 <p><strong>Siguiente paso:</strong> repetir las mismas preguntas con
 Nemotron 3 Ultra y comparar las respuestas con las de Nemotron 3.5
 Lightning.</p>
-<h2 id="referencias">5. Referencias</h2>
+<h2 id="referencias">6. Referencias</h2>
 <p>NVIDIA. (2026). <em>NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16</em>
 [Ficha del modelo]. Hugging Face. <a
 href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"

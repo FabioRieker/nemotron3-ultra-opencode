@@ -59,41 +59,23 @@ Table: Modelos usados en la práctica.
 
 **Nemotron 3 Ultra está configurado y OpenCode lo detecta, pero no llegó a generar respuestas** porque la cuenta no tiene créditos. La demo funciona con Nemotron 3.5 Lightning, otro modelo de la misma familia con acceso gratuito. Con créditos, basta con cambiar de modelo en el menú.
 
-### 2.2 Requisitos
+### 2.2 Uso de Nemotron desde OpenCode
 
-- Node.js 18 o superior y npm.
-- OpenCode (`npm install -g @opencode/cli`). Se usó la versión 2.5.1 en Linux. El modelo gratuito no necesita cuenta.
-- Ollama con la sesión iniciada y créditos, solo para usar Nemotron 3 Ultra.
-
-### 2.3 Pasos
-
-Comprobar la instalación y ver los modelos Nemotron disponibles:
+Ver los modelos Nemotron disponibles y hacer una pregunta directa:
 
 ```bash
-opencode --version
 opencode models | grep -i nemotron
-```
 
-Hacer una pregunta directa a un modelo:
-
-```bash
 # Modelo gratuito, usado en la demo
 opencode run -m opencode/nemotron-3.5-lightning-free "Hola"
 
-# Nemotron 3 Ultra, requiere créditos en Ollama
+# Nemotron 3 Ultra, requiere Ollama configurado y créditos
 opencode run -m ollama/nemotron-3-ultra:cloud "Hola"
 ```
 
-Descargar y arrancar la demo:
+La demo de terminal ejecuta este mismo comando con cada pregunta. La práctica se hizo en Linux con OpenCode 2.5.1.
 
-```bash
-git clone https://github.com/FabioRieker/nemotron3-ultra-opencode.git
-cd nemotron3-ultra-opencode/demo
-npm install
-npm start
-```
-
-### 2.4 Problemas encontrados
+### 2.3 Problemas encontrados
 
 | Problema | Causa | Solución |
 |---|---|---|
@@ -139,7 +121,57 @@ La página resume los datos de Nemotron 3 Ultra con una red de partículas anima
 
 ![Paneles explicativos de la página web.](capturas/06_web_panels.png)
 
-## 4. Conclusiones
+## 4. Cómo ejecutar la demo
+
+La demo de terminal funciona en Linux, macOS y Windows con WSL. Necesita conexión a internet, pero **no hace falta cuenta, clave ni tarjeta gráfica**: el modelo predeterminado es gratuito y se ejecuta en la nube.
+
+**Paso 1. Instalar los requisitos.** Instalar Node.js 18 o superior desde <https://nodejs.org> y después OpenCode:
+
+```bash
+npm install -g @opencode/cli
+```
+
+Comprobar que los dos responden con un número de versión:
+
+```bash
+node --version
+opencode --version
+```
+
+**Paso 2. Descargar el proyecto.**
+
+```bash
+git clone https://github.com/FabioRieker/nemotron3-ultra-opencode.git
+cd nemotron3-ultra-opencode/demo
+npm install
+```
+
+**Paso 3. Arrancar.** Desde la carpeta `demo`:
+
+```bash
+npm start
+```
+
+**Paso 4. Probarla.**
+
+1. Pulsar `1`, escribir una pregunta y pulsar `Enter`. La respuesta tarda unos segundos.
+2. Pulsar `Esc` para volver al menú.
+3. Pulsar `3` para ver los datos del equipo y los modelos detectados.
+4. Volver con `Esc` y pulsar `5` para guardar un informe en `informe_mision.md`.
+5. Volver con `Esc` y pulsar `q` para salir.
+
+| Si ocurre esto | Solución |
+|---|---|
+| `opencode: command not found` o `spawn opencode ENOENT` | Repetir el paso 1 y abrir una terminal nueva |
+| `Cannot find package 'ink'` | Ejecutar `npm install` dentro de la carpeta `demo` |
+| `Add usage credits` | Pulsar `6` hasta volver a `opencode/nemotron-3.5-lightning-free` |
+| La pantalla se ve cortada | Agrandar la ventana a unas 40 líneas de alto |
+
+Table: Problemas frecuentes al ejecutar la demo.
+
+La demo web no necesita instalación: basta con abrir <https://nemotron3-ultra-opencode.vercel.app/demo/index.html>.
+
+## 5. Conclusiones
 
 La práctica muestra que OpenCode permite usar modelos Nemotron desde la terminal e integrarlos en una aplicación propia con muy poco código: basta con ejecutar un comando y leer su salida.
 
@@ -156,7 +188,7 @@ La práctica muestra que OpenCode permite usar modelos Nemotron desde la termina
 
 **Siguiente paso:** repetir las mismas preguntas con Nemotron 3 Ultra y comparar las respuestas con las de Nemotron 3.5 Lightning.
 
-## 5. Referencias
+## 6. Referencias
 
 NVIDIA. (2026). *NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16* [Ficha del modelo]. Hugging Face. <https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16>
 
