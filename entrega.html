@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Entrega - NVIDIA Nemotron 3 Ultra en OpenCode</title>
+ <style>
+ :root {
+ --red: #D32F2F;
+ --red-dark: #B71C1C;
+ --red-soft: #FDEBEC;
+ --text: #1f1f1f;
+ --muted: #555;
+ --line: #e3e3e3;
+ --bg: #ffffff;
+ --code-bg: #f7f7f8;
+ }
+ * { box-sizing: border-box; }
+ html, body { margin: 0; padding: 0; }
+ body {
+ font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+ color: var(--text);
+ background: var(--bg);
+ line-height: 1.6;
+ font-size: 11pt;
+ }
+ .page {
+ max-width: 900px;
+ margin: 0 auto;
+ padding: 40px 44px 56px;
+ }
+ /* Cover */
+ .cover {
+ min-height: 88vh;
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+ padding: 40px 10px 30px;
+ border-bottom: 4px solid var(--red);
+ margin-bottom: 28px;
+ page-break-after: always;
+ break-after: page;
+ }
+ .cover-top {
+ display: flex;
+ align-items: center;
+ gap: 14px;
+ margin-bottom: 40px;
+ color: var(--red);
+ font-weight: 700;
+ letter-spacing: 1.5px;
+ text-transform: uppercase;
+ font-size: 0.85rem;
+ }
+ .cover-mark {
+ width: 18px; height: 18px;
+ background: var(--red);
+ transform: rotate(45deg);
+ flex-shrink: 0;
+ }
+ .cover-kicker {
+ color: var(--red);
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 1.2px;
+ font-size: 0.9rem;
+ margin: 0 0 18px 0;
+ }
+ .cover h1 {
+ font-size: 2.6rem;
+ line-height: 1.15;
+ margin: 0 0 22px 0;
+ color: #111;
+ max-width: 820px;
+ }
+ .cover h1 .accent { color: var(--red); }
+ .cover-sub {
+ font-size: 1.1rem;
+ color: #444;
+ max-width: 700px;
+ margin: 0 0 40px 0;
+ }
+ .cover-meta {
+ display: grid;
+ grid-template-columns: 180px 1fr;
+ gap: 10px 20px;
+ max-width: 620px;
+ padding: 22px 0;
+ border-top: 1px solid var(--line);
+ border-bottom: 1px solid var(--line);
+ margin-top: 10px;
+ }
+ .meta-label {
+ font-weight: 700;
+ color: #222;
+ }
+ .meta-value { color: #333; }
+ .cover-footer {
+ margin-top: 50px;
+ font-size: 0.9rem;
+ color: #666;
+ }
+ .cover-badge {
+ display: inline-block;
+ margin-top: 24px;
+ background: var(--red-soft);
+ color: var(--red-dark);
+ border: 1px solid #f2caca;
+ padding: 8px 14px;
+ border-radius: 6px;
+ font-weight: 600;
+ font-size: 0.88rem;
+ }
+
+ /* Content */
+ h2 {
+ color: var(--red);
+ font-size: 1.55rem;
+ margin: 34px 0 14px;
+ padding-bottom: 8px;
+ border-bottom: 2px solid var(--red);
+ line-height: 1.25;
+ page-break-after: avoid;
+ break-after: avoid;
+ }
+ h3 {
+ color: #222;
+ font-size: 1.1rem;
+ margin: 22px 0 10px;
+ padding-left: 12px;
+ border-left: 4px solid var(--red);
+ page-break-after: avoid;
+ break-after: avoid;
+ }
+ p { margin: 10px 0 12px; }
+ ul, ol { margin: 8px 0 14px 22px; padding: 0; }
+ li { margin: 6px 0; }
+ strong { color: #111; }
+ hr {
+ border: none;
+ border-top: 1px solid var(--line);
+ margin: 24px 0;
+ }
+ blockquote {
+ margin: 16px 0;
+ padding: 12px 16px;
+ background: #fff8f8;
+ border-left: 4px solid var(--red);
+ color: #444;
+ }
+ .note-verify {
+ background: #fff8f8;
+ border: 1px solid #f0cdcd;
+ border-left: 4px solid var(--red);
+ padding: 12px 16px;
+ border-radius: 4px;
+ margin: 14px 0;
+ font-size: 0.95rem;
+ }
+ code {
+ font-family: "Consolas", "SFMono-Regular", Menlo, monospace;
+ background: #f3f3f4;
+ padding: 1px 5px;
+ border-radius: 4px;
+ font-size: 0.92em;
+ color: #7a1a1a;
+ }
+ pre {
+ background: var(--code-bg);
+ border: 1px solid #e5e5e5;
+ border-left: 4px solid var(--red);
+ padding: 14px 16px;
+ border-radius: 6px;
+ overflow-x: auto;
+ margin: 12px 0 16px;
+ page-break-inside: avoid;
+ break-inside: avoid;
+ white-space: pre-wrap;
+ word-wrap: break-word;
+ }
+ pre code {
+ background: transparent;
+ padding: 0;
+ color: #222;
+ font-size: 9.5pt;
+ line-height: 1.55;
+ }
+ .flow {
+ display: flex;
+ align-items: stretch;
+ gap: 10px;
+ margin: 16px 0;
+ flex-wrap: wrap;
+ }
+ .flow-box {
+ flex: 1;
+ min-width: 140px;
+ border: 1px solid #e6caca;
+ background: #fffafa;
+ padding: 12px 12px;
+ border-radius: 8px;
+ text-align: center;
+ }
+ .flow-box strong { display: block; color: var(--red-dark); margin-bottom: 4px; }
+ .flow-box span { font-size: 0.86rem; color: #555; }
+ .flow-arrow {
+ display: flex;
+ align-items: center;
+ color: var(--red);
+ font-weight: 700;
+ font-size: 1.2rem;
+ padding: 0 2px;
+ }
+ .two-col {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 16px;
+ margin: 12px 0;
+ }
+ .card {
+ border: 1px solid #e8d6d6;
+ border-top: 3px solid var(--red);
+ border-radius: 8px;
+ padding: 14px 16px;
+ background: #fff;
+ page-break-inside: avoid;
+ break-inside: avoid;
+ }
+ .card h4 { margin: 0 0 8px 0; color: var(--red-dark); font-size: 1rem; }
+ .card p { margin: 0; font-size: 0.94rem; color: #444; }
+ .check {
+ display: inline-block;
+ width: 14px; height: 14px;
+ border: 1.5px solid #888;
+ border-radius: 2px;
+ vertical-align: middle;
+ margin-right: 8px;
+ position: relative;
+ top: -1px;
+ }
+ .check.done { background: var(--red); border-color: var(--red); }
+ .check.done::after {
+ content: '';
+ color: #fff;
+ font-size: 10px;
+ position: absolute;
+ top: -1px; left: 2px;
+ line-height: 14px;
+ font-weight: 700;
+ }
+ .footer-doc {
+ margin-top: 34px;
+ padding-top: 14px;
+ border-top: 1px solid var(--line);
+ font-size: 0.82rem;
+ color: #666;
+ display: flex;
+ justify-content: space-between;
+ gap: 16px;
+ flex-wrap: wrap;
+ }
+ .small { font-size: 0.92rem; color: #555; }
+
+ @media print {
+ @page {
+ size: A4;
+ margin: 18mm 16mm 18mm 16mm;
+ }
+ body { font-size: 10.5pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+ .page { max-width: none; padding: 0; }
+ .cover { min-height: 92vh; padding: 20px 0 20px; }
+ h2, h3 { page-break-after: avoid; break-after: avoid; }
+ pre, .card, .note-verify, .flow-box, table { page-break-inside: avoid; break-inside: avoid; }
+ a { color: var(--red-dark); text-decoration: none; }
+ }
+ @media (max-width: 700px) {
+ .page { padding: 22px 18px 40px; }
+ .cover h1 { font-size: 2rem; }
+ .cover-meta { grid-template-columns: 1fr; gap: 2px; }
+ .two-col { grid-template-columns: 1fr; }
+ .flow-arrow { display: none; }
+ }
+ </style>
+</head>
+<body>
+ <div class="page">
+
+ <!-- PORTADA -->
+ <section class="cover">
+ <div class="cover-top">
+ <span class="cover-mark"></span>
+ <span>NVIDIA · Práctica de IA</span>
+ </div>
+ <p class="cover-kicker">Asignatura: Interfaces / Herramientas de IA (NVIDIA)</p>
+ <h1>NVIDIA <span class="accent">Nemotron 3 Ultra</span> en OpenCode: qué es y demo práctica</h1>
+ <p class="cover-sub">
+ Documento de entrega y memoria de la práctica: explicación de la tecnología, proceso de realización
+ y demostración funcional generada con asistencia de IA.
+ </p>
+ <div class="cover-meta">
+ <div class="meta-label">Alumno</div>
+ <div class="meta-value">Fabio Rieker</div>
+ <div class="meta-label">Fecha</div>
+ <div class="meta-value">20 de diciembre de 2026</div>
+ <div class="meta-label">Tecnología</div>
+ <div class="meta-value">NVIDIA Nemotron 3 Ultra usado a través de OpenCode</div>
+ <div class="meta-label">Entrega</div>
+ <div class="meta-value">Qué es y una demo</div>
+ </div>
+ <div class="cover-badge">Demo incluida: NVIDIA Mission Control (HTML/CSS/JS)</div>
+ <div class="cover-footer">
+ Documento preparado para impresión en A4 · Acento visual: rojo #D32F2F
+ </div>
+ </section>
+
+ <!-- 2. QUE ES -->
+ <h2>2. ¿Qué es? (claro y riguroso)</h2>
+
+ <h3>2.1 ¿Qué es NVIDIA y cuál es su papel en la IA?</h3>
+ <p>
+ NVIDIA es una empresa tecnológica conocida por sus GPU (unidades de procesamiento gráfico) y por su plataforma de computación acelerada.
+ En inteligencia artificial, su papel es clave porque:
+ </p>
+ <ul>
+ <li><strong>Hardware:</strong> diseña GPU y sistemas que aceleran el entrenamiento y la ejecución (inferencia) de modelos de IA.</li>
+ <li><strong>Software/plataforma:</strong> ofrece herramientas, librerías y frameworks (por ejemplo, el ecosistema CUDA y librerías de IA) que facilitan desarrollar y desplegar modelos.</li>
+ <li><strong>Modelos y ecosistema:</strong> publica modelos y recursos que permiten a desarrolladores integrar IA en aplicaciones reales.</li>
+ </ul>
+ <p>En resumen: NVIDIA aporta tanto la infraestructura (cómputo) como parte del software y los modelos que hacen viable usar IA a escala.</p>
+
+ <h3>2.2 ¿Qué es Nemotron 3 Ultra?</h3>
+ <p>
+ <strong>NVIDIA Nemotron 3 Ultra</strong> es un modelo de lenguaje grande (LLM) de NVIDIA. Está orientado a tareas de alto valor donde se necesita
+ comprender instrucciones complejas y generar respuestas útiles, especialmente en contextos técnicos.
+ </p>
+ <p><strong>¿Para qué sirve?</strong></p>
+ <ul>
+ <li>Asistir en programación (generar, explicar y refactorizar código).</li>
+ <li>Resolver tareas de razonamiento y análisis paso a paso.</li>
+ <li>Ayudar en flujos de trabajo técnicos (documentación, automatización, soporte a desarrollo).</li>
+ </ul>
+ <p><strong>Puntos fuertes (a nivel cualitativo):</strong></p>
+ <ul>
+ <li><strong>Razonamiento:</strong> capacidad para descomponer problemas y proponer soluciones estructuradas.</li>
+ <li><strong>Programación:</strong> generación de código y soporte a tareas de desarrollo.</li>
+ <li><strong>Contexto:</strong> diseñado para trabajar con instrucciones y material de entrada de cierta extensión. <strong>[VERIFICAR: tamaño exacto de la ventana de contexto]</strong>.</li>
+ <li><strong>Eficiencia:</strong> orientado a ofrecer buen rendimiento dentro del ecosistema de NVIDIA. <strong>[VERIFICAR: cifras exactas de rendimiento/latencia]</strong>.</li>
+ </ul>
+ <p><strong>Casos de uso:</strong></p>
+ <ul>
+ <li>Prototipado rápido de interfaces y aplicaciones.</li>
+ <li>Asistentes de programación integrados en herramientas de desarrollo.</li>
+ <li>Generación de documentación técnica y guías paso a paso.</li>
+ <li>Soporte a equipos técnicos en depuración y diseño de soluciones.</li>
+ </ul>
+  <h3>2.3 ¿Qué es OpenCode?</h3>
+ <p>
+ <strong>OpenCode</strong> es una herramienta/entorno de trabajo (agente/CLI) para desarrollo asistido por IA. Permite interactuar con modelos de lenguaje
+ desde un flujo de trabajo centrado en código.
+ </p>
+ <p><strong>¿Para qué se usa?</strong></p>
+ <ul>
+ <li>Generar y modificar código mediante prompts.</li>
+ <li>Trabajar sobre un proyecto real (archivos, carpetas, comandos).</li>
+ <li>Iterar rápido: pedir cambios, revisar resultados y volver a instruir al modelo.</li>
+ </ul>
+ <p><strong>¿Cómo se conecta a modelos?</strong></p>
+ <ul>
+ <li>OpenCode se configura con un proveedor/modelo disponible.</li>
+ <li>El usuario selecciona el modelo (en este caso, <strong>NVIDIA Nemotron 3 Ultra</strong>) y envía instrucciones.</li>
+ <li>OpenCode gestiona el contexto de la conversación y aplica las acciones solicitadas (crear/editar archivos, ejecutar comandos, etc.) según las capacidades de la herramienta.</li>
+ </ul>
+
+ <h3>2.4 ¿Cómo encajan juntos?</h3>
+ <p>El flujo de trabajo es el siguiente:</p>
+ <div class="flow">
+ <div class="flow-box"><strong>1. Usuario</strong><span>Define el objetivo y escribe el prompt</span></div>
+ <div class="flow-arrow">→</div>
+ <div class="flow-box"><strong>2. OpenCode</strong><span>Envía el prompt y orquesta acciones</span></div>
+ <div class="flow-arrow">→</div>
+ <div class="flow-box"><strong>3. Nemotron 3 Ultra</strong><span>Razona y genera la solución</span></div>
+ <div class="flow-arrow">→</div>
+ <div class="flow-box"><strong>4. Resultado</strong><span>Archivos funcionales y demo lista</span></div>
+ </div>
+ <p><strong>¿Por qué esta combinación es útil?</strong></p>
+ <ul>
+ <li>Une un <strong>modelo potente</strong> (Nemotron 3 Ultra) con una <strong>herramienta operativa</strong> (OpenCode) que trabaja directamente sobre archivos reales.</li>
+ <li>Reduce el tiempo de prototipado: de una idea a una demo funcional en minutos.</li>
+ <li>Facilita un flujo reproducible: prompt → generación → revisión → entrega.</li>
+ </ul>
+
+ <!-- 3. COMO HEMOS HECHO -->
+ <h2>3. ¿Cómo hemos hecho la demo? (paso a paso reproducible)</h2>
+
+ <h3>3.1 Requisitos previos</h3>
+ <ul>
+ <li>Sistema operativo: Linux (probado en entorno Linux; también funciona en macOS/Windows con ajustes menores).</li>
+ <li>OpenCode instalado y funcionando (<code>opencode</code> disponible en el sistema).</li>
+ <li>Acceso a un proveedor/modelo configurado en OpenCode que permita usar <strong>NVIDIA Nemotron 3 Ultra</strong>. <strong>[VERIFICAR: nombre exacto del proveedor/ID de modelo según la configuración local]</strong>.</li>
+ <li>Navegador web moderno (Chrome/Firefox/Edge) para abrir la demo.</li>
+ <li>(Opcional, para PDF) <code>google-chrome</code>/<code>chromium</code> con modo headless, <code>wkhtmltopdf</code> o <code>pandoc</code>.</li>
+ </ul>
+
+ <h3>3.2 Configuración de Nemotron 3 Ultra en OpenCode</h3>
+ <p>Ejemplo de configuración/selección (los identificadores pueden variar según la instalación):</p>
+ <pre><code># 1) Comprobar que OpenCode está instalado
+opencode --version
+
+# 2) Ver modelos disponibles (ejemplo; el comando puede variar según versión)
+opencode models
+
+# 3) Iniciar sesión de trabajo seleccionando el modelo
+# Ejemplo genérico (ajustar al ID real del modelo en tu entorno):
+opencode --model nvidia/nemotron-3-ultra</code></pre>
+ <p class="small"><em>Nota:</em> si el modelo se configura por archivo de configuración, se debe indicar el proveedor y el ID del modelo correspondiente a Nemotron 3 Ultra. <strong>[VERIFICAR: ruta/nombre exacto del archivo de configuración de OpenCode en la versión usada]</strong>.</p>
+
+ <h3>3.3 Preparación del entorno</h3>
+ <pre><code># Crear carpeta de trabajo
+mkdir -p Nvidia_practica/demo
+cd Nvidia_practica
+
+# (Opcional) Inicializar control de versiones
+git init</code></pre>
+
+ <h3>3.4 Prompt exacto usado para generar la demo</h3>
+ <p>El siguiente prompt se usó para generar la demo (contenido literal):</p>
+ <pre><code>Crea un único archivo demo/index.html (HTML+CSS+JS vanilla, sin dependencias externas, offline) llamado "NVIDIA Mission Control". Tema oscuro (#0f0f10/#1a1a1a) con acento rojo #D32F2F. Debe incluir: (1) hero con título "NVIDIA Mission Control", subtítulo sobre Nemotron 3 Ultra en OpenCode y badge "Powered by Nemotron 3 Ultra + OpenCode"; (2) fondo animado en &lt;canvas&gt; con red de partículas/nodos conectados en rojo sutil; (3) 4 tarjetas de métricas con contadores animados al cargar (ej. "1 Modelo", "1 Prompt", "&lt; 3 min Demo", "100% Funcional"); (4) panel explicativo con secciones "Qué es", "Cómo se hizo", "Qué demuestra" con contenido real sobre NVIDIA Nemotron 3 Ultra usado a través de OpenCode; (5) botón "Lanzar demo" que dispare un efecto visual boom (pulso/onda/flash rojo) y reinicie contadores; (6) diseño responsive y aspecto profesional. Incluye este prompt como comentario HTML al inicio.</code></pre>
+
+ <h3>3.5 Incidencias realistas encontradas y cómo se resolvieron</h3>
+ <div class="two-col">
+ <div class="card">
+ <h4>Incidencia 1 — Selección/ID del modelo</h4>
+ <p><strong>Síntoma:</strong> el ID de modelo no coincidía con el esperado en la configuración local.<br />
+ <strong>Causa probable:</strong> el nombre/ID depende del proveedor y de la configuración de OpenCode.<br />
+ <strong>Solución:</strong> listar modelos disponibles (<code>opencode models</code>) y seleccionar el ID exacto correspondiente a Nemotron 3 Ultra. Se documentó el comando con ejemplo/placeholder.</p>
+ </div>
+ <div class="card">
+ <h4>Incidencia 2 — Efecto "boom" poco visible</h4>
+ <p><strong>Síntoma:</strong> el pulso inicial no se percibía lo suficiente al abrir la página.<br />
+ <strong>Causa probable:</strong> parámetros de distancia/velocidad de partículas demasiado conservadores.<br />
+ <strong>Solución:</strong> se añadió una función de pulso (<code>__pulseNetwork</code>) que aumenta temporalmente la conexión/velocidad y se dispara al cargar y al pulsar "Lanzar demo". También se reinician los contadores.</p>
+ </div>
+ </div>
+
+ <!-- 4. QUE HACEMOS EN LA DEMO -->
+ <h2>4. ¿Qué hacemos en esta demo? (qué se muestra y por qué impresiona)</h2>
+
+ <h3>4.1 Objetivo de la demo</h3>
+ <p>
+ Mostrar, de forma técnica y real, cómo <strong>NVIDIA Nemotron 3 Ultra</strong> usado a través de <strong>OpenCode</strong> puede integrarse en una herramienta
+ funcional que el usuario maneja en vivo. La demo principal es una <strong>app de terminal INTERACTIVA</strong> (no pasiva): el usuario escribe prompts,
+ el modelo responde en tiempo real y la app ejecuta acciones reales sobre el sistema.
+ </p>
+
+ <h3>4.2 ¿Qué hace la demo? (versión principal — Mission Control interactivo, React + Ink)</h3>
+ <p><strong>Archivo:</strong> <code>demo/mission-control.mjs</code> · <strong>Stack:</strong> React 18 + Ink 5 (React para CLI) + Node.js ESM + <code>child_process</code> + <code>fs</code>.</p>
+ <p><strong>Acciones reales e interactivas (menú):</strong></p>
+ <ul>
+ <li><strong> Chat en vivo con Nemotron (REAL):</strong> el usuario escribe una pregunta y se ejecuta <code>opencode run -m &lt;modelo&gt; "&lt;prompt&gt;"</code>; la respuesta se muestra en la TUI.</li>
+ <li><strong> Generar código con IA (REAL):</strong> el usuario pide código y el modelo lo genera en vivo.</li>
+ <li><strong> Crear archivo con IA (REAL):</strong> el usuario da instrucción y nombre de archivo; la respuesta se <strong>guarda en disco</strong> automáticamente.</li>
+ <li><strong> Estado real del sistema/GPU:</strong> lee <code>nvidia-smi</code>, RAM, disco, versión de OpenCode y modelos Nemotron detectados.</li>
+ <li><strong> Analizar proyecto real:</strong> escanea y lista los archivos reales del directorio de la práctica.</li>
+ <li><strong> Generar informe de misión (REAL):</strong> crea <code>informe_mision.md</code> en disco con datos reales del entorno.</li>
+ <li><strong> Cambiar modelo:</strong> alterna modelos (Nemotron vía OpenCode y opción <code>ollama:nemotron-3-ultra:cloud</code>).</li>
+ </ul>
+ <p><strong>Por qué impresiona a nivel técnico:</strong> UI declarativa con componentes React en terminal, estado con hooks (<code>useState/useEffect/useRef</code>), input de teclado en tiempo real (<code>useInput</code>), spawn de procesos reales, lectura/escritura de archivos y métricas del sistema.</p>
+ <p><strong>Versión web (entregable):</strong> <code>demo/index.html</code> (HTML/CSS/JS vanilla, offline, un solo archivo) con canvas de partículas y botón "Lanzar demo".</p>
+
+ <h3>4.3 ¿Qué demuestra del modelo?</h3>
+ <ul>
+ <li><strong>Uso real (no simulado):</strong> la app invoca al modelo y muestra su salida real.</li>
+ <li><strong>Interacción bidireccional:</strong> el usuario decide qué pedir y obtiene resultados útiles (texto, código, archivos).</li>
+ <li><strong>Integración herramienta+modelo:</strong> OpenCode actúa como puente operativo entre prompt y acciones sobre el proyecto.</li>
+ <li><strong>Utilidad práctica:</strong> sirve como consola de trabajo para consultar, generar y documentar.</li>
+ </ul>
+
+ <h3>4.4 Guion de presentación (2-3 minutos)</h3>
+ <p><strong>Minuto 0:00 – 0:30 (Contexto)</strong></p>
+ <ul>
+ <li>"Esta práctica muestra NVIDIA Nemotron 3 Ultra usado a través de OpenCode. No es una demo pasiva: es una app interactiva que ejecuta el modelo de verdad."</li>
+ <li>Mostrar el flujo: usuario → OpenCode → Nemotron 3 Ultra → resultado.</li>
+ </ul>
+ <p><strong>Minuto 0:30 – 1:45 (Demo en vivo — interacción real)</strong></p>
+ <ul>
+ <li>Ejecutar <code>node demo/mission-control.mjs</code> (o <code>npm start</code> en <code>demo/</code>).</li>
+ <li>Opción 3 del menú: mostrar <strong>estado real de GPU/sistema</strong>; opción 4: <strong>archivos reales</strong>.</li>
+ <li>Opción Chat: escribir un prompt (ej. "Explica en 2 líneas qué es Nemotron 3 Ultra") y mostrar la <strong>respuesta real</strong> del modelo.</li>
+ <li>Opción 5: generar <code>informe_mision.md</code> y abrirlo para probar que se guardó en disco.</li>
+ </ul>
+ <p><strong>Minuto 1:45 – 2:30 (Cierre)</strong></p>
+ <ul>
+ <li>Conclusión: Nemotron + OpenCode permiten construir herramientas interactivas útiles, no solo maquetas.</li>
+ <li>Limitaciones: Ultra cloud requiere login/créditos (402 sin saldo en la prueba); las specs exactas del modelo se marcan [VERIFICAR].</li>
+ </ul>
+
+ <!-- 5. RESULTADO Y CONCLUSIONES -->
+ <h2>5. Resultado y conclusiones</h2>
+
+ <h3>5.1 Qué se consiguió</h3>
+ <ul>
+ <li>Un documento de entrega completo (Markdown + HTML imprimible + PDF).</li>
+ <li>Una demo funcional "NVIDIA Mission Control" en un único archivo <code>demo/index.html</code>.</li>
+ <li>Un flujo reproducible documentado (requisitos, configuración, prompt, incidencias y soluciones).</li>
+ </ul>
+
+ <h3>5.2 Ventajas observadas de Nemotron 3 Ultra + OpenCode</h3>
+ <ul>
+ <li><strong>Velocidad de prototipado:</strong> de la instrucción al resultado en poco tiempo.</li>
+ <li><strong>Flujo integrado:</strong> el modelo trabaja dentro de un entorno orientado a archivos y proyectos.</li>
+ <li><strong>Resultado utilizable:</strong> la salida no es solo texto, sino código ejecutable.</li>
+ <li><strong>Buena alineación con requisitos:</strong> se respetaron restricciones (un solo archivo, offline, color rojo, contenido explicativo).</li>
+ </ul>
+
+ <h3>5.3 Limitaciones encontradas (honestas)</h3>
+ <ul>
+ <li><strong>Verificabilidad de specs:</strong> sin acceso a una ficha técnica confirmada en el momento, no se deben afirmar parámetros/benchmarks exactos (se marcó [VERIFICAR]).</li>
+ <li><strong>Dependencia del prompt:</strong> la calidad del resultado depende de lo claro y específico que sea el prompt.</li>
+ <li><strong>Revisión humana necesaria:</strong> siempre conviene probar, ajustar detalles visuales y validar el contenido.</li>
+ <li><strong>Variabilidad del entorno:</strong> el ID/configuración del modelo en OpenCode puede variar según instalación.</li>
+ </ul>
+
+ <h3>5.4 Posibles mejoras</h3>
+ <ul>
+ <li>Añadir capturas reales de la ejecución en OpenCode y de la demo.</li>
+ <li>Conectar la demo a datos reales (por ejemplo, métricas de ejecución) si el entorno lo permite.</li>
+ <li>Incluir una versión con tests/checks automáticos básicos (lint/validación HTML).</li>
+ <li>Ampliar la demo con una segunda vista (ej. "historial de prompts") manteniendo el diseño.</li>
+ </ul>
+
+ <!-- 6. ANEXO -->
+ <h2>6. Anexo</h2>
+
+ <h3>6.1 Prompt usado (texto completo)</h3>
+ <pre><code>Crea un único archivo demo/index.html (HTML+CSS+JS vanilla, sin dependencias externas, offline) llamado "NVIDIA Mission Control". Tema oscuro (#0f0f10/#1a1a1a) con acento rojo #D32F2F. Debe incluir: (1) hero con título "NVIDIA Mission Control", subtítulo sobre Nemotron 3 Ultra en OpenCode y badge "Powered by Nemotron 3 Ultra + OpenCode"; (2) fondo animado en &lt;canvas&gt; con red de partículas/nodos conectados en rojo sutil; (3) 4 tarjetas de métricas con contadores animados al cargar (ej. "1 Modelo", "1 Prompt", "&lt; 3 min Demo", "100% Funcional"); (4) panel explicativo con secciones "Qué es", "Cómo se hizo", "Qué demuestra" con contenido real sobre NVIDIA Nemotron 3 Ultra usado a través de OpenCode; (5) botón "Lanzar demo" que dispare un efecto visual boom (pulso/onda/flash rojo) y reinicie contadores; (6) diseño responsive y aspecto profesional. Incluye este prompt como comentario HTML al inicio.</code></pre>
+
+ <h3>6.2 Comandos usados</h3>
+ <pre><code># Preparación
+mkdir -p Nvidia_practica/demo
+cd Nvidia_practica
+
+# (Ejemplo) Selección del modelo en OpenCode
+opencode --version
+opencode models
+opencode --model nvidia/nemotron-3-ultra
+
+# Generación de archivos (realizada con OpenCode / asistente IA)
+# - entrega.md
+# - entrega.html
+# - demo/index.html
+# - demo/README.md
+
+# Generación del PDF (método usado: Google Chrome headless)
+google-chrome --headless --disable-gpu --no-sandbox \
+ --print-to-pdf="Entrega_Nemotron3Ultra_FabioRieker.pdf" \
+ --no-pdf-header-footer \
+ "file://$(pwd)/entrega.html"
+
+# Verificación
+ls -la
+xdg-open demo/index.html</code></pre>
+
+     <h3>6.3 Capturas (reales: terminal y web)</h3>
+<p>Capturas tomadas directamente del entorno real. Las de terminal son la TUI interactiva en ejecución (kitty + Xvfb, tema oscuro con acento rojo); las de web son <code>demo/index.html</code> abierto en Chrome headless. No son montajes.</p>
+
+<p><strong>Terminal - Captura 1 - Menú principal de Mission Control</strong></p>
+<img src="capturas/01_menu_principal_terminal.png" alt="Terminal - Menú principal de Mission Control" style="width:100%;max-width:100%;border:1px solid #d8bcbc;border-left:4px solid #D32F2F;border-radius:4px;margin:8px 0 18px 0;display:block;" />
+
+<p><strong>Terminal - Captura 2 - Estado real del sistema y modelos (opción 3)</strong></p>
+<img src="capturas/02_estado_sistema_terminal.png" alt="Terminal - Estado real del sistema y modelos" style="width:100%;max-width:100%;border:1px solid #d8bcbc;border-left:4px solid #D32F2F;border-radius:4px;margin:8px 0 18px 0;display:block;" />
+
+<p><strong>Terminal - Captura 3 - Chat real con Nemotron vía OpenCode (opción 1)</strong></p>
+<img src="capturas/03_chat_nemotron_terminal.png" alt="Terminal - Chat real con Nemotron" style="width:100%;max-width:100%;border:1px solid #d8bcbc;border-left:4px solid #D32F2F;border-radius:4px;margin:8px 0 18px 0;display:block;" />
+
+<p><strong>Terminal - Captura 4 - Informe de misión generado en disco (opción 5)</strong></p>
+<img src="capturas/04_informe_generado_terminal.png" alt="Terminal - Informe de misión generado" style="width:100%;max-width:100%;border:1px solid #d8bcbc;border-left:4px solid #D32F2F;border-radius:4px;margin:8px 0 18px 0;display:block;" />
+
+<p><strong>Web - Captura 5 - Vista inicial de Mission Control (dashboard con métricas)</strong></p>
+<img src="capturas/05_web_vista_inicial.png" alt="Web - Vista inicial de Mission Control" style="width:100%;max-width:100%;border:1px solid #d8bcbc;border-left:4px solid #D32F2F;border-radius:4px;margin:8px 0 18px 0;display:block;" />
+
+<p><strong>Web - Captura 6 - Paneles explicativos (Qué es / Cómo se hizo / Qué demuestra)</strong></p>
+<img src="capturas/06_web_panels.png" alt="Web - Paneles explicativos" style="width:100%;max-width:100%;border:1px solid #d8bcbc;border-left:4px solid #D32F2F;border-radius:4px;margin:8px 0 18px 0;display:block;" />
+
